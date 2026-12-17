@@ -309,6 +309,26 @@ project matches the lists.
    Hog prints a few `CRITICAL WARNING`s that are expected: two about `BOARD_CONNECTIONS` and
    `BOARD_PART` (Vivado joins the carrier connection to the board name) and, on a fresh clone
    without a matching tag, `Error while trying to find tag`. Any `ERROR` stops the build.
+
+   > **Note**
+   > To follow the build, open a **second Git Bash** in the repository folder and run the
+   > command below. Once per second it prints one line: the stage, the time since synthesis
+   > started, and the current step of the log (or the first `ERROR`). Stop it with **Ctrl+C**;
+   > that does not stop the build.
+   >
+   > ```bash
+   > R=Vivado/Projects/kr260_mcdma8/kr260_mcdma8.runs; while true; do if [ -f $R/impl_1/runme.log ]; then S=implementation; L=$R/impl_1/runme.log; elif [ -f $R/synth_1/runme.log ]; then S=synthesis; L=$R/synth_1/runme.log; else S="creating project"; L=; fi; if [ -n "$L" ]; then E=$(( $(date +%s) - $(stat -c %W $R/synth_1/runme.log) )); P=$(grep -E "^Command:|^Phase [0-9.]+ " "$L" | tail -1 | cut -c1-60); grep -q "write_bitstream completed successfully" "$L" && S=DONE; grep -q "^ERROR" "$L" && P="$(grep -m1 '^ERROR' "$L" | cut -c1-60)"; printf '%s  %-16s %3dm%02ds  %s\n' "$(date +%T)" "$S" $((E/60)) $((E%60)) "$P"; else printf '%s  %s\n' "$(date +%T)" "$S"; fi; sleep 1; done
+   > ```
+   >
+   > ```text
+   > 16:14:02  synthesis          1m27s  Phase 2 RTL Elaboration
+   > 16:20:45  implementation     8m10s  Phase 4 Rip-up And Reroute
+   > ```
+   >
+   > `DONE` means the bitstream is written; Hog still exports the XSA (about one more minute).
+   > If the line stays the same for a long time after synthesis finishes and the Hog window
+   > shows no new messages, see [Troubleshooting](#troubleshooting).
+
 3. Check the products:
 
    ```bash
@@ -1135,6 +1155,7 @@ The check takes about one second (8 million uncached reads).
 | Only channel 1 receives data                             | Switch with `TDEST` 0..0                        | Hardware step 7 (Tcl check)                                  |
 | Half the expected bandwidth                              | Switch arbitrating on every word                  | Hardware step 6                                              |
 | `write_hw_platform failed in separate Vivado instance: child killed: segmentation violation` | The second Vivado that exports the XSA crashed at start-up (seen once, not repeatable) | Run the `WORKFLOW` again; delete the `hs_err_pid*.dmp` it leaves in `Vivado/` |
+| Hog stops after `synth_1 progress: 100%` with no new messages for many minutes | A `git` command run by Hog to compute the version did not return (seen once, not repeatable) | Stop it with **Ctrl+C**, close other programs using the repository (editors with git), run the `WORKFLOW` again |
 | `The board_part definition was not found` when creating the project | **Recreate hog.conf** was used | `git checkout -- Vivado/Top/kr260_mcdma8/hog.conf` |
 | `ARB_ON_MAX_XFERS ... out of the range` when creating the project | Switch saved without `HAS_TLAST` | Hardware step 6.4, save, commit |
 
