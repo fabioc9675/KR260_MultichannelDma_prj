@@ -61,9 +61,14 @@ placa. El tutorial **no** menciona ese repo, sus iteraciones ni las placas PYNQ.
   *Recreate hog.conf* (rompe BOARD_PART). El XSA de Hog sale `-fixed` igualmente.
 - Mapa del `.bd`: MCDMA 0x8001_0000, ovf_gpio 0x8002_0000, ramp_gpio 0x8003_0000, LEDs 0x8004_0000;
   IRQ `pl_ps_irq1` = GIC 136..143 (SPI 104..111).
-- `.bit.bin` con `bootgen -arch zynqmp -process_bitstream bin`; `.dtbo` con `dtc -@` **en la placa**;
+- `.bit.bin` = el `.bit` de Vivado **solo renombrado** (el cargador de la ZynqMP acepta la cabecera;
+  probado 2026-12-17, sin `bootgen` ni `-bin_file`); `.dtbo` con `dtc -@` **en la placa**;
   `xmutil unloadapp` / `loadapp kr260_mcdma8`; `uio_bind.sh` (driver_override). No dar al MCDMA un
-  `compatible` de `xilinx_dma`. `scp -O`.
+  `compatible` de `xilinx_dma`. `scp -O`. `.gitattributes` fuerza LF en `.sh/.dtsi/.json/.c/.h/Makefile`
+  (con `core.autocrlf=true` un clon de Windows rompía `uio_bind.sh` en la placa).
+- Build: no hacer clic ni seleccionar texto en la ventana del WORKFLOW (pausa Vivado; pareció un
+  cuelgue de Hog tras la síntesis). Todo build sale `-dirty`: Vivado reescribe
+  `BD/kria_bd/hdl/kria_bd_wrapper.vhd` (fecha y orden de puertos); pendiente moverlo a `src/`.
 - Resultados de referencia: `ramp_test` 8/8 en 4102 µs; `stream8` P 16, coalescing 8: 250 IRQs/canal,
   CPU ~15 %; S2MM sostenido ~381 MB/s (P 8 pierde ~4,7 %).
 
@@ -74,7 +79,9 @@ placa. El tutorial **no** menciona ese repo, sus iteraciones ni las placas PYNQ.
   Global; WNS +1,017 ns; `.bit` y XSA en `Vivado/Products/` (build `-dirty`, previo al commit;
   repetir tras el commit para una versión limpia). Una vez la exportación del XSA dio segfault
   en la segunda instancia de Vivado; al repetir funcionó.
-- [ ] Scripts para generar `.bit.bin` + `.dtbo` y paquete para `xmutil`.
+- [x] Prueba en la placa desde clon limpio (2026-12-17): `ramp_test` 8/8 en 4102 µs; `stream8 16 8`
+  2000/2000 por canal, 250 IRQs/canal, 0 descartados, 200 MB/s, CPU 15,9 %.
+- [ ] Script que arme el paquete para `xmutil` (`.bit` renombrado, `.dtsi`, `shell.json`).
 - [ ] Tutorial en `docs/` con el formato del ICTP: borrador en inglés en `docs/KR260_MCDMA_Lab.md`
   (camino A por comando / B en la GUI), en commit con las figuras 01 y 02. Faltan las otras 14 capturas (`docs/images/`, marcadas con
   `<!-- SCREENSHOT NN -->`) y contrastarlo con el Lab 2 del ICTP (GitLab dio 429 al leerlo).

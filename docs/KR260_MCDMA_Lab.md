@@ -17,7 +17,7 @@ and a C program in Linux user space that keeps them all flowing, without writing
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Board    | **AMD Kria KR260** Robotics Starter Kit, power supply, Ethernet cable (USB-UART at 115200 is optional)                                                                                                                                                                                                                                                                        |
 | SD card  | **PetaLinux 2022.2** image for the K26/KR260 (`Kria_Petalinux_OS`, or the `xilinx-kr260-starterkit` image). It must have `fpgautil`, `xmutil`, `gcc`, `make`, `dtc`, **XRT** with the `zocl` driver, the `uio_pdrv_genirq` driver and a large CMA (`cma=900M`). You do **not** need to rebuild PetaLinux: **step 11 checks your image** |
-| PC       | Windows with **Vivado 2022.2** and **Vitis 2022.2** (for `bootgen`), and **Git for Windows** (Git Bash)                                                                                                                                                                                                                                                         |
+| PC       | Windows with **Vivado 2022.2** and **Git for Windows** (Git Bash)                                                                                                                                                                                                                                                         |
 | Accounts | User `petalinux` on the board, with its `sudo` password                                                                                                                                                                                                                                                                                                                         |
 
 The KR260 board files (`kr260_som`, `kr260_carrier`) come with Vivado 2022.2. Check them in
@@ -368,7 +368,7 @@ path B; open `Vivado/Projects/kr260_mcdma8/kr260_mcdma8.xpr` in the GUI if you w
    | **General**   | **Project device / board**                  | **Kria KR260 Robotics Starter Kit SOM**, with its connection to the carrier |
    | **General**   | **Project is an extensible Vitis platform** | On                                                                                |
    | **Synthesis** | **Incremental synthesis**                   | Off                                                                               |
-   | **Bitstream** | **-bin_file**                               | On                                                                                |
+   | **Bitstream** | **-bin_file**                               | On (also writes a `.bin`; this lab does not need it)                            |
 
    In the **Sources** window, the **Hierarchy** tab must show the compile order as
    **Automatic**.
@@ -880,30 +880,28 @@ What to look for:
 
 ![Board check](images/14_board_check.png)
 
-### Step 12. Convert the bitstream for the FPGA Manager
+### Step 12. Name the bitstream for the FPGA Manager
 
-The Linux FPGA Manager expects the bitstream without the header that Vivado writes. `bootgen`
-(from Vitis) removes it. On the PC, in Git Bash:
+The Kria app loader (`xmutil`, through the Linux FPGA Manager) loads the bitstream file named in
+the overlay, `kr260_mcdma8.bit.bin`. The `.bit` that Vivado writes is accepted as it is, with its
+header: only the name changes. On the PC, in Git Bash, copy it to an output folder (ignored by
+git) with that name:
 
-1. Copy the bitstream to an output folder (ignored by git):
+```bash
+mkdir -p Linux/overlay/out
+cp Vivado/Products/kr260_mcdma8.bit Linux/overlay/out/kr260_mcdma8.bit.bin
+ls -l Linux/overlay/out
+```
 
-   ```bash
-   mkdir -p Linux/overlay/out
-   cp Vivado/Products/kr260_mcdma8.bit Linux/overlay/out/
-   cd Linux/overlay/out
-   ```
-2. Write the `.bif` file and run `bootgen`:
+The file is about 4.16 MB (4 156 431 bytes). Its name must be `kr260_mcdma8.bit.bin`: it is the
+`firmware-name` in the overlay.
 
-   ```bash
-   printf 'all:\n{\n  kr260_mcdma8.bit\n}\n' > kr260_mcdma8.bif
-   BOOTGEN=$(ls /c/Xilinx/Vitis/2022.2/bin/bootgen.bat /d/Xilinx/Vitis/2022.2/bin/bootgen.bat 2>/dev/null | head -1)
-   "$BOOTGEN" -image kr260_mcdma8.bif -arch zynqmp -process_bitstream bin -w on
-   ls -l kr260_mcdma8.bit kr260_mcdma8.bit.bin
-   cd ../../..
-   ```
-
-The `.bit.bin` is a few hundred bytes shorter than the `.bit` (about 3.69 MB). Its name must be
-`kr260_mcdma8.bit.bin`: it is the `firmware-name` in the overlay.
+> **Note**
+> You may find guides that convert the bitstream with
+> `bootgen -arch zynqmp -process_bitstream bin` first. That also works (it removes the header
+> and reverses the bytes of each 32-bit word), but it is not needed on the KR260: the `.bit`
+> renamed is loaded and passes all the tests of this lab. The `.bin` that Vivado writes with
+> **-bin_file** is not used either.
 
 ### Step 13. The device tree overlay
 
