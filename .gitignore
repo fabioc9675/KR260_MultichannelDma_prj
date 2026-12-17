@@ -1,0 +1,68 @@
+### Hog build folders (created in the Hog root, Vivado/) ###
+Vivado/Projects/
+Vivado/bin/
+Vivado/output/
+lastbuilt.txt
+credentials.sh
+
+## Vivado
+**.str
+**.jou
+**.log
+.Xil/
+.Xilinx/
+NA/
+DCPs/
+SimulationLib
+VivadoProject
+
+# IPs: only the .xci files (Vivado/IP/<ip name>/<ip name>.xci)
+Vivado/IP/*/*
+!Vivado/IP/*/*.xci*
+
+# Block design: only the .bd and the VHDL wrapper are versioned
+Vivado/BD/kria_bd/*
+!Vivado/BD/kria_bd/hdl/
+Vivado/BD/kria_bd/hdl/*
+!Vivado/BD/kria_bd/hdl/kria_bd_wrapper.vhd
+!Vivado/BD/kria_bd/kria_bd.bd
+
+# Build products: the XSA (and bitstream) in Vivado/Products ARE versioned,
+# so another PC can run Vitis/Linux without rebuilding. Nowhere else.
+*.xsa
+!/Vivado/Products/*.xsa
+
+## Simulation (xsim)
+xsim.dir/
+*.wdb
+*.pb
+webtalk*
+Vivado/sim/work/
+
+## Vitis: see Vitis/.gitignore
+**.zip
+
+## Software building
+**.o
+*.out
+obj/
+
+## Editors / OS
+.project
+.settings
+.library_mapping.xml
+.vscode/
+*~
+**.pyc
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+## Linux: build outputs (generated from Vivado/Products and Linux/overlay)
+*.dtbo
+*.bit.bin
+Linux/overlay/out/
+Linux/mcdma/ramp_test
+Linux/mcdma/stream8
+Linux/mcdma/sim_ramp_test
+Linux/mcdma/sim_stream8

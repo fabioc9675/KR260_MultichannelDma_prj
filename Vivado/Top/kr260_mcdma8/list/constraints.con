@@ -1,0 +1,3 @@
+# Pins of the fan and the user LEDs of the KR260 base design (relative to Vivado/)
+constraints/fan_pinout.xdc
+constraints/uf_leds.xdc

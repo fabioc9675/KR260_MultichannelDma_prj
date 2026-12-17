@@ -1,0 +1,3 @@
+# Sources of kr260_mcdma8 (paths relative to the Hog root, Vivado/)
+BD/kria_bd/hdl/kria_bd_wrapper.vhd top=kria_bd_wrapper 93
+src/axis_ramp.vhd 93
