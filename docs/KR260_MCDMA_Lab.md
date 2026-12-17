@@ -278,11 +278,11 @@ fit well in git. **Hog** recreates the project from a few text files of the repo
 
 | File (in `Vivado/`)                        | What it says                                                                                                                        |
 | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `Top/kr260_mcdma8/hog.conf`                | Part `xck26-sfvc784-2LV-c`, board `kr260_som` 1.1, VHDL, extensible Vitis platform, incremental synthesis off, `-bin_file` on |
+| `Top/kr260_mcdma8/hog.conf`                | Part `xck26-sfvc784-2LV-c`, board `kr260_som` 1.1, VHDL, incremental synthesis off, `-bin_file` on |
 | `Top/kr260_mcdma8/list/xil_defaultlib.src` | HDL sources: the ramp and the block design wrapper (the *top*)                                                                    |
 | `Top/kr260_mcdma8/list/ips.src`            | The block design `BD/kria_bd/kria_bd.bd`                                                                                          |
 | `Top/kr260_mcdma8/list/constraints.con`    | The `.xdc` files of the base design (fan and LEDs)                                                                                |
-| `Top/kr260_mcdma8/post-creation.tcl`       | Runs when the project is created: connection to the KR260 carrier, automatic compile order                                          |
+| `Top/kr260_mcdma8/post-creation.tcl`       | Runs when the project is created: connection to the KR260 carrier, extensible Vitis platform, automatic compile order |
 | `Top/kr260_mcdma8/post-bitstream.tcl`      | Runs after the bitstream: copies `.bit` and XSA to `Vivado/Products/`                                                           |
 
 The project is created in `Vivado/Projects/kr260_mcdma8/`, which git ignores. Hog also writes the
@@ -304,7 +304,11 @@ project matches the lists.
    ```
 
    `-recreate` deletes `Vivado/Projects/kr260_mcdma8`, creates it again from the lists, and runs
-   synthesis, implementation and bitstream (about 20–25 minutes).
+   synthesis, implementation and bitstream (about 15 minutes on an 8-core PC).
+
+   Hog prints a few `CRITICAL WARNING`s that are expected: two about `BOARD_CONNECTIONS` and
+   `BOARD_PART` (Vivado joins the carrier connection to the board name) and, on a fresh clone
+   without a matching tag, `Error while trying to find tag`. Any `ERROR` stops the build.
 3. Check the products:
 
    ```bash
@@ -729,10 +733,15 @@ change.
    (`BOARD_CONNECTIONS`, `BOARD_PART`, `BOARD_PART_REPO_PATHS`): they are expected.
 
    > **IMPORTANT**
-   > Do **not** click **Recreate hog.conf**: it would write those three values into `hog.conf`
-   > and break the project creation. If you did, run
+   > Do **not** click **Recreate hog.conf**. It writes `BOARD_CONNECTIONS` and a combined
+   > `BOARD_PART` into `hog.conf`, and removes its other settings; the next project creation then
+   > fails with `The board_part definition was not found`. If you clicked it, run
    > `git checkout -- Vivado/Top/kr260_mcdma8/hog.conf`.
    >
+   > You do not need **Recreate Hog list files** either: the lists already point to the block
+   > design and the wrapper. If you use it, make sure `kria_bd_wrapper` is in the project and is
+   > the top (in bold) first; otherwise the list loses the wrapper and the ramp becomes the top.
+
 2. In Git Bash, check what changed:
 
    ```bash
@@ -1125,6 +1134,9 @@ The check takes about one second (8 million uncached reads).
 | `Region already has overlay applied`                   | Another app, or a failed attempt, is still loaded | `sudo xmutil unloadapp`; if it persists, reboot            |
 | Only channel 1 receives data                             | Switch with `TDEST` 0..0                        | Hardware step 7 (Tcl check)                                  |
 | Half the expected bandwidth                              | Switch arbitrating on every word                  | Hardware step 6                                              |
+| `write_hw_platform failed in separate Vivado instance: child killed: segmentation violation` | The second Vivado that exports the XSA crashed at start-up (seen once, not repeatable) | Run the `WORKFLOW` again; delete the `hs_err_pid*.dmp` it leaves in `Vivado/` |
+| `The board_part definition was not found` when creating the project | **Recreate hog.conf** was used | `git checkout -- Vivado/Top/kr260_mcdma8/hog.conf` |
+| `ARB_ON_MAX_XFERS ... out of the range` when creating the project | Switch saved without `HAS_TLAST` | Hardware step 6.4, save, commit |
 
 ---
 

@@ -49,7 +49,16 @@ placa. El tutorial **no** menciona ese repo, sus iteraciones ni las placas PYNQ.
   `post-creation.tcl`; `synth_flow_mode` es propiedad del `.bd`. Riesgo sin probar: IP *locked* en
   un clon limpio (Hog genera los IP antes de `post-creation.tcl`).
 - Switch: `ARB_ON_TLAST` 1, `ARB_ON_MAX_XFERS` 0, High TDEST 0x7; tras editar el BD revisar los
-  parámetros no de fábrica. FIFO en modo paquete.
+  parámetros no de fábrica. FIFO en modo paquete. **`HAS_TLAST` 1 y `TDEST_WIDTH` 4 fijados a mano**:
+  el `.bd` solo guarda valores de usuario y, al recrear (CREATE limpio), Vivado aplica
+  `ARB_ON_TLAST` antes de propagar TLAST, lo ignora y `ARB_ON_MAX_XFERS` 0 da error (probado en batch).
+- Orden de compilación: Hog lo deja en manual (`DisplayOnly`) tras fijar el top, y en manual Vivado
+  ignora los *module references* (`axis_ramp`). Con el orden en manual el `.bd` guarda las rampas con
+  `ref_type: unknown` y un clon limpio no las reconstruye; con `All` quedan `hdl`.
+  `post-creation.tcl` pone `source_mgmt_mode All`.
+- `hog.conf`: `[synth_1] AUTO_INCREMENTAL_CHECKPOINT=0`, `[impl_1] BIN_FILE=1`; `platform.extensible`
+  (`DSAExtensible`) va en `post-creation.tcl` porque el check de Hog la da por inválida. Nunca
+  *Recreate hog.conf* (rompe BOARD_PART). El XSA de Hog sale `-fixed` igualmente.
 - Mapa del `.bd`: MCDMA 0x8001_0000, ovf_gpio 0x8002_0000, ramp_gpio 0x8003_0000, LEDs 0x8004_0000;
   IRQ `pl_ps_irq1` = GIC 136..143 (SPI 104..111).
 - `.bit.bin` con `bootgen -arch zynqmp -process_bitstream bin`; `.dtbo` con `dtc -@` **en la placa**;
@@ -61,8 +70,13 @@ placa. El tutorial **no** menciona ese repo, sus iteraciones ni las placas PYNQ.
 ## Estado
 
 - [x] Repo creado: estructura Hog en `Vivado/`, archivos base copiados (HDL, BD, scripts, overlay, C).
-- [ ] `./Vivado/hog.sh CREATE kr260_mcdma8` y WORKFLOW desde clon limpio; XSA en `Vivado/Products/`.
+- [x] `WORKFLOW -recreate` desde cero (2026-12-17): rampas `hdl`, switch con `HAS_TLAST`, síntesis
+  Global; WNS +1,017 ns; `.bit` y XSA en `Vivado/Products/` (build `-dirty`, previo al commit;
+  repetir tras el commit para una versión limpia). Una vez la exportación del XSA dio segfault
+  en la segunda instancia de Vivado; al repetir funcionó.
 - [ ] Scripts para generar `.bit.bin` + `.dtbo` y paquete para `xmutil`.
-- [ ] Tutorial en `docs/` con el formato del ICTP.
+- [ ] Tutorial en `docs/` con el formato del ICTP: borrador en inglés en `docs/KR260_MCDMA_Lab.md`
+  (camino A por comando / B en la GUI), en commit con las figuras 01 y 02. Faltan las otras 14 capturas (`docs/images/`, marcadas con
+  `<!-- SCREENSHOT NN -->`) y contrastarlo con el Lab 2 del ICTP (GitLab dio 429 al leerlo).
 
 Actualiza esta sección al cerrar cada etapa.
