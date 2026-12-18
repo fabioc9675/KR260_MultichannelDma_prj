@@ -42,6 +42,23 @@
       "ovf_gpio": "",
       "concat_ovf_lo": "",
       "concat_ovf_hi": "",
+      "axis_switch_0": "",
+      "axis_ramp_0": "",
+      "axis_data_fifo_0": "",
+      "axis_ramp_1": "",
+      "axis_data_fifo_1": "",
+      "axis_ramp_2": "",
+      "axis_data_fifo_2": "",
+      "axis_ramp_3": "",
+      "axis_data_fifo_3": "",
+      "axis_ramp_4": "",
+      "axis_data_fifo_4": "",
+      "axis_ramp_5": "",
+      "axis_data_fifo_5": "",
+      "axis_ramp_6": "",
+      "axis_data_fifo_6": "",
+      "axis_ramp_7": "",
+      "axis_data_fifo_7": "",
       "axi_mem_intercon": {
         "xbar": "",
         "s00_couplers": {
@@ -52,24 +69,7 @@
         },
         "m00_couplers": {}
       },
-      "concat_mcdma_irq": "",
-      "axis_ramp_0": "",
-      "axis_ramp_1": "",
-      "axis_ramp_2": "",
-      "axis_ramp_3": "",
-      "axis_ramp_4": "",
-      "axis_ramp_5": "",
-      "axis_ramp_6": "",
-      "axis_ramp_7": "",
-      "axis_data_fifo_0": "",
-      "axis_data_fifo_1": "",
-      "axis_data_fifo_2": "",
-      "axis_data_fifo_3": "",
-      "axis_data_fifo_4": "",
-      "axis_data_fifo_5": "",
-      "axis_data_fifo_6": "",
-      "axis_data_fifo_7": "",
-      "axis_switch_0": ""
+      "concat_mcdma_irq": ""
     },
     "interface_ports": {
       "uf_leds": {
@@ -2588,8 +2588,8 @@
       },
       "ramp_gpio": {
         "vlnv": "xilinx.com:ip:axi_gpio:2.0",
-        "xci_name": "kria_bd_axi_gpio_0_0",
-        "xci_path": "ip\\kria_bd_axi_gpio_0_0\\kria_bd_axi_gpio_0_0.xci",
+        "xci_name": "kria_bd_ramp_gpio_0",
+        "xci_path": "ip\\kria_bd_ramp_gpio_0\\kria_bd_ramp_gpio_0.xci",
         "inst_hier_path": "ramp_gpio",
         "parameters": {
           "C_ALL_INPUTS_2": {
@@ -2598,6 +2598,15 @@
           "C_ALL_OUTPUTS": {
             "value": "1"
           },
+          "C_DOUT_DEFAULT": {
+            "value": "0x00000000"
+          },
+          "C_GPIO2_WIDTH": {
+            "value": "32"
+          },
+          "C_GPIO_WIDTH": {
+            "value": "32"
+          },
           "C_IS_DUAL": {
             "value": "1"
           }
@@ -2605,22 +2614,22 @@
       },
       "ovf_gpio": {
         "vlnv": "xilinx.com:ip:axi_gpio:2.0",
-        "xci_name": "kria_bd_ramp_gpio_0",
-        "xci_path": "ip\\kria_bd_ramp_gpio_0\\kria_bd_ramp_gpio_0.xci",
+        "xci_name": "kria_bd_ovf_gpio_0",
+        "xci_path": "ip\\kria_bd_ovf_gpio_0\\kria_bd_ovf_gpio_0.xci",
         "inst_hier_path": "ovf_gpio",
         "parameters": {
           "C_ALL_INPUTS": {
             "value": "1"
           },
-          "C_IS_DUAL": {
-            "value": "0"
+          "C_GPIO_WIDTH": {
+            "value": "32"
           }
         }
       },
       "concat_ovf_lo": {
         "vlnv": "xilinx.com:ip:xlconcat:2.1",
-        "xci_name": "kria_bd_xlconcat_1_0",
-        "xci_path": "ip\\kria_bd_xlconcat_1_0\\kria_bd_xlconcat_1_0.xci",
+        "xci_name": "kria_bd_concat_ovf_lo_0",
+        "xci_path": "ip\\kria_bd_concat_ovf_lo_0\\kria_bd_concat_ovf_lo_0.xci",
         "inst_hier_path": "concat_ovf_lo",
         "parameters": {
           "IN0_WIDTH": {
@@ -2642,8 +2651,8 @@
       },
       "concat_ovf_hi": {
         "vlnv": "xilinx.com:ip:xlconcat:2.1",
-        "xci_name": "kria_bd_concat_ovf_lo_0",
-        "xci_path": "ip\\kria_bd_concat_ovf_lo_0\\kria_bd_concat_ovf_lo_0.xci",
+        "xci_name": "kria_bd_concat_ovf_hi_0",
+        "xci_path": "ip\\kria_bd_concat_ovf_hi_0\\kria_bd_concat_ovf_hi_0.xci",
         "inst_hier_path": "concat_ovf_hi",
         "parameters": {
           "IN0_WIDTH": {
@@ -2663,11 +2672,1392 @@
           }
         }
       },
+      "axis_switch_0": {
+        "vlnv": "xilinx.com:ip:axis_switch:1.1",
+        "xci_name": "kria_bd_axis_switch_0_0",
+        "xci_path": "ip\\kria_bd_axis_switch_0_0\\kria_bd_axis_switch_0_0.xci",
+        "inst_hier_path": "axis_switch_0",
+        "parameters": {
+          "ARB_ON_MAX_XFERS": {
+            "value": "0"
+          },
+          "ARB_ON_TLAST": {
+            "value": "1"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "M00_AXIS_HIGHTDEST": {
+            "value": "0x00000007"
+          },
+          "NUM_MI": {
+            "value": "1"
+          },
+          "NUM_SI": {
+            "value": "8"
+          },
+          "TDEST_WIDTH": {
+            "value": "4"
+          }
+        }
+      },
+      "axis_ramp_0": {
+        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
+        "xci_name": "kria_bd_axis_ramp_0_0",
+        "xci_path": "ip\\kria_bd_axis_ramp_0_0\\kria_bd_axis_ramp_0_0.xci",
+        "inst_hier_path": "axis_ramp_0",
+        "parameters": {
+          "CHANNEL": {
+            "value": "1"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "axis_ramp",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "m_axis": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "8",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "16",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            },
+            "port_maps": {
+              "TID": {
+                "physical_name": "m_axis_tid",
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "TDEST": {
+                "physical_name": "m_axis_tdest",
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "TDATA": {
+                "physical_name": "m_axis_tdata",
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "TLAST": {
+                "physical_name": "m_axis_tlast",
+                "direction": "O"
+              },
+              "TUSER": {
+                "physical_name": "m_axis_tuser",
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "m_axis_tvalid",
+                "direction": "O"
+              },
+              "TREADY": {
+                "physical_name": "m_axis_tready",
+                "direction": "I"
+              }
+            }
+          }
+        },
+        "ports": {
+          "aclk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "m_axis",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "aresetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "aresetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "ctrl": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "overflow": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "axis_data_fifo_0": {
+        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
+        "xci_name": "kria_bd_axis_data_fifo_0_0",
+        "xci_path": "ip\\kria_bd_axis_data_fifo_0_0\\kria_bd_axis_data_fifo_0_0.xci",
+        "inst_hier_path": "axis_data_fifo_0",
+        "parameters": {
+          "FIFO_DEPTH": {
+            "value": "2048"
+          },
+          "FIFO_MODE": {
+            "value": "2"
+          }
+        }
+      },
+      "axis_ramp_1": {
+        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
+        "xci_name": "kria_bd_axis_ramp_1_0",
+        "xci_path": "ip\\kria_bd_axis_ramp_1_0\\kria_bd_axis_ramp_1_0.xci",
+        "inst_hier_path": "axis_ramp_1",
+        "parameters": {
+          "CHANNEL": {
+            "value": "2"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "axis_ramp",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "m_axis": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "8",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "16",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            },
+            "port_maps": {
+              "TID": {
+                "physical_name": "m_axis_tid",
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "TDEST": {
+                "physical_name": "m_axis_tdest",
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "TDATA": {
+                "physical_name": "m_axis_tdata",
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "TLAST": {
+                "physical_name": "m_axis_tlast",
+                "direction": "O"
+              },
+              "TUSER": {
+                "physical_name": "m_axis_tuser",
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "m_axis_tvalid",
+                "direction": "O"
+              },
+              "TREADY": {
+                "physical_name": "m_axis_tready",
+                "direction": "I"
+              }
+            }
+          }
+        },
+        "ports": {
+          "aclk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "m_axis",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "aresetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "aresetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "ctrl": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "overflow": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "axis_data_fifo_1": {
+        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
+        "xci_name": "kria_bd_axis_data_fifo_1_0",
+        "xci_path": "ip\\kria_bd_axis_data_fifo_1_0\\kria_bd_axis_data_fifo_1_0.xci",
+        "inst_hier_path": "axis_data_fifo_1",
+        "parameters": {
+          "FIFO_DEPTH": {
+            "value": "2048"
+          },
+          "FIFO_MODE": {
+            "value": "2"
+          }
+        }
+      },
+      "axis_ramp_2": {
+        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
+        "xci_name": "kria_bd_axis_ramp_2_0",
+        "xci_path": "ip\\kria_bd_axis_ramp_2_0\\kria_bd_axis_ramp_2_0.xci",
+        "inst_hier_path": "axis_ramp_2",
+        "parameters": {
+          "CHANNEL": {
+            "value": "3"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "axis_ramp",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "m_axis": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "8",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "16",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            },
+            "port_maps": {
+              "TID": {
+                "physical_name": "m_axis_tid",
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "TDEST": {
+                "physical_name": "m_axis_tdest",
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "TDATA": {
+                "physical_name": "m_axis_tdata",
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "TLAST": {
+                "physical_name": "m_axis_tlast",
+                "direction": "O"
+              },
+              "TUSER": {
+                "physical_name": "m_axis_tuser",
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "m_axis_tvalid",
+                "direction": "O"
+              },
+              "TREADY": {
+                "physical_name": "m_axis_tready",
+                "direction": "I"
+              }
+            }
+          }
+        },
+        "ports": {
+          "aclk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "m_axis",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "aresetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "aresetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "ctrl": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "overflow": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "axis_data_fifo_2": {
+        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
+        "xci_name": "kria_bd_axis_data_fifo_2_0",
+        "xci_path": "ip\\kria_bd_axis_data_fifo_2_0\\kria_bd_axis_data_fifo_2_0.xci",
+        "inst_hier_path": "axis_data_fifo_2",
+        "parameters": {
+          "FIFO_DEPTH": {
+            "value": "2048"
+          },
+          "FIFO_MODE": {
+            "value": "2"
+          }
+        }
+      },
+      "axis_ramp_3": {
+        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
+        "xci_name": "kria_bd_axis_ramp_3_0",
+        "xci_path": "ip\\kria_bd_axis_ramp_3_0\\kria_bd_axis_ramp_3_0.xci",
+        "inst_hier_path": "axis_ramp_3",
+        "parameters": {
+          "CHANNEL": {
+            "value": "4"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "axis_ramp",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "m_axis": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "8",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "16",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            },
+            "port_maps": {
+              "TID": {
+                "physical_name": "m_axis_tid",
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "TDEST": {
+                "physical_name": "m_axis_tdest",
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "TDATA": {
+                "physical_name": "m_axis_tdata",
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "TLAST": {
+                "physical_name": "m_axis_tlast",
+                "direction": "O"
+              },
+              "TUSER": {
+                "physical_name": "m_axis_tuser",
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "m_axis_tvalid",
+                "direction": "O"
+              },
+              "TREADY": {
+                "physical_name": "m_axis_tready",
+                "direction": "I"
+              }
+            }
+          }
+        },
+        "ports": {
+          "aclk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "m_axis",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "aresetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "aresetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "ctrl": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "overflow": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "axis_data_fifo_3": {
+        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
+        "xci_name": "kria_bd_axis_data_fifo_3_0",
+        "xci_path": "ip\\kria_bd_axis_data_fifo_3_0\\kria_bd_axis_data_fifo_3_0.xci",
+        "inst_hier_path": "axis_data_fifo_3",
+        "parameters": {
+          "FIFO_DEPTH": {
+            "value": "2048"
+          },
+          "FIFO_MODE": {
+            "value": "2"
+          }
+        }
+      },
+      "axis_ramp_4": {
+        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
+        "xci_name": "kria_bd_axis_ramp_4_0",
+        "xci_path": "ip\\kria_bd_axis_ramp_4_0\\kria_bd_axis_ramp_4_0.xci",
+        "inst_hier_path": "axis_ramp_4",
+        "parameters": {
+          "CHANNEL": {
+            "value": "5"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "axis_ramp",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "m_axis": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "8",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "16",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            },
+            "port_maps": {
+              "TID": {
+                "physical_name": "m_axis_tid",
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "TDEST": {
+                "physical_name": "m_axis_tdest",
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "TDATA": {
+                "physical_name": "m_axis_tdata",
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "TLAST": {
+                "physical_name": "m_axis_tlast",
+                "direction": "O"
+              },
+              "TUSER": {
+                "physical_name": "m_axis_tuser",
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "m_axis_tvalid",
+                "direction": "O"
+              },
+              "TREADY": {
+                "physical_name": "m_axis_tready",
+                "direction": "I"
+              }
+            }
+          }
+        },
+        "ports": {
+          "aclk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "m_axis",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "aresetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "aresetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "ctrl": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "overflow": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "axis_data_fifo_4": {
+        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
+        "xci_name": "kria_bd_axis_data_fifo_4_0",
+        "xci_path": "ip\\kria_bd_axis_data_fifo_4_0\\kria_bd_axis_data_fifo_4_0.xci",
+        "inst_hier_path": "axis_data_fifo_4",
+        "parameters": {
+          "FIFO_DEPTH": {
+            "value": "2048"
+          },
+          "FIFO_MODE": {
+            "value": "2"
+          }
+        }
+      },
+      "axis_ramp_5": {
+        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
+        "xci_name": "kria_bd_axis_ramp_5_0",
+        "xci_path": "ip\\kria_bd_axis_ramp_5_0\\kria_bd_axis_ramp_5_0.xci",
+        "inst_hier_path": "axis_ramp_5",
+        "parameters": {
+          "CHANNEL": {
+            "value": "6"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "axis_ramp",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "m_axis": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "8",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "16",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            },
+            "port_maps": {
+              "TID": {
+                "physical_name": "m_axis_tid",
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "TDEST": {
+                "physical_name": "m_axis_tdest",
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "TDATA": {
+                "physical_name": "m_axis_tdata",
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "TLAST": {
+                "physical_name": "m_axis_tlast",
+                "direction": "O"
+              },
+              "TUSER": {
+                "physical_name": "m_axis_tuser",
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "m_axis_tvalid",
+                "direction": "O"
+              },
+              "TREADY": {
+                "physical_name": "m_axis_tready",
+                "direction": "I"
+              }
+            }
+          }
+        },
+        "ports": {
+          "aclk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "m_axis",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "aresetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "aresetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "ctrl": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "overflow": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "axis_data_fifo_5": {
+        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
+        "xci_name": "kria_bd_axis_data_fifo_5_0",
+        "xci_path": "ip\\kria_bd_axis_data_fifo_5_0\\kria_bd_axis_data_fifo_5_0.xci",
+        "inst_hier_path": "axis_data_fifo_5",
+        "parameters": {
+          "FIFO_DEPTH": {
+            "value": "2048"
+          },
+          "FIFO_MODE": {
+            "value": "2"
+          }
+        }
+      },
+      "axis_ramp_6": {
+        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
+        "xci_name": "kria_bd_axis_ramp_6_0",
+        "xci_path": "ip\\kria_bd_axis_ramp_6_0\\kria_bd_axis_ramp_6_0.xci",
+        "inst_hier_path": "axis_ramp_6",
+        "parameters": {
+          "CHANNEL": {
+            "value": "7"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "axis_ramp",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "m_axis": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "8",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "16",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            },
+            "port_maps": {
+              "TID": {
+                "physical_name": "m_axis_tid",
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "TDEST": {
+                "physical_name": "m_axis_tdest",
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "TDATA": {
+                "physical_name": "m_axis_tdata",
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "TLAST": {
+                "physical_name": "m_axis_tlast",
+                "direction": "O"
+              },
+              "TUSER": {
+                "physical_name": "m_axis_tuser",
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "m_axis_tvalid",
+                "direction": "O"
+              },
+              "TREADY": {
+                "physical_name": "m_axis_tready",
+                "direction": "I"
+              }
+            }
+          }
+        },
+        "ports": {
+          "aclk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "m_axis",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "aresetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "aresetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "ctrl": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "overflow": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "axis_data_fifo_6": {
+        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
+        "xci_name": "kria_bd_axis_data_fifo_6_0",
+        "xci_path": "ip\\kria_bd_axis_data_fifo_6_0\\kria_bd_axis_data_fifo_6_0.xci",
+        "inst_hier_path": "axis_data_fifo_6",
+        "parameters": {
+          "FIFO_DEPTH": {
+            "value": "2048"
+          },
+          "FIFO_MODE": {
+            "value": "2"
+          }
+        }
+      },
+      "axis_ramp_7": {
+        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
+        "xci_name": "kria_bd_axis_ramp_7_0",
+        "xci_path": "ip\\kria_bd_axis_ramp_7_0\\kria_bd_axis_ramp_7_0.xci",
+        "inst_hier_path": "axis_ramp_7",
+        "parameters": {
+          "CHANNEL": {
+            "value": "8"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "axis_ramp",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "m_axis": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "8",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "16",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            },
+            "port_maps": {
+              "TID": {
+                "physical_name": "m_axis_tid",
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "TDEST": {
+                "physical_name": "m_axis_tdest",
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "TDATA": {
+                "physical_name": "m_axis_tdata",
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "TLAST": {
+                "physical_name": "m_axis_tlast",
+                "direction": "O"
+              },
+              "TUSER": {
+                "physical_name": "m_axis_tuser",
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "m_axis_tvalid",
+                "direction": "O"
+              },
+              "TREADY": {
+                "physical_name": "m_axis_tready",
+                "direction": "I"
+              }
+            }
+          }
+        },
+        "ports": {
+          "aclk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "m_axis",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "aresetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "99999000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "kria_bd_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "aresetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "ctrl": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "overflow": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "axis_data_fifo_7": {
+        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
+        "xci_name": "kria_bd_axis_data_fifo_7_0",
+        "xci_path": "ip\\kria_bd_axis_data_fifo_7_0\\kria_bd_axis_data_fifo_7_0.xci",
+        "inst_hier_path": "axis_data_fifo_7",
+        "parameters": {
+          "FIFO_DEPTH": {
+            "value": "2048"
+          },
+          "FIFO_MODE": {
+            "value": "2"
+          }
+        }
+      },
       "axi_mem_intercon": {
         "vlnv": "xilinx.com:ip:axi_interconnect:2.1",
-        "xci_path": "ip\\kria_bd_axi_interconnect_0_0\\kria_bd_axi_interconnect_0_0.xci",
+        "xci_path": "ip\\kria_bd_axi_mem_intercon_0\\kria_bd_axi_mem_intercon_0.xci",
         "inst_hier_path": "axi_mem_intercon",
-        "xci_name": "kria_bd_axi_interconnect_0_0",
+        "xci_name": "kria_bd_axi_mem_intercon_0",
         "parameters": {
           "NUM_MI": {
             "value": "1"
@@ -3116,1378 +4506,11 @@
       },
       "concat_mcdma_irq": {
         "vlnv": "xilinx.com:ip:xlconcat:2.1",
-        "xci_name": "kria_bd_xlconcat_1_1",
-        "xci_path": "ip\\kria_bd_xlconcat_1_1\\kria_bd_xlconcat_1_1.xci",
+        "xci_name": "kria_bd_concat_mcdma_irq_0",
+        "xci_path": "ip\\kria_bd_concat_mcdma_irq_0\\kria_bd_concat_mcdma_irq_0.xci",
         "inst_hier_path": "concat_mcdma_irq",
         "parameters": {
           "NUM_PORTS": {
-            "value": "8"
-          }
-        }
-      },
-      "axis_ramp_0": {
-        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
-        "xci_name": "kria_bd_axis_ramp_0_0",
-        "xci_path": "ip\\kria_bd_axis_ramp_0_0\\kria_bd_axis_ramp_0_0.xci",
-        "inst_hier_path": "axis_ramp_0",
-        "reference_info": {
-          "ref_type": "unknown",
-          "ref_name": "axis_ramp",
-          "boundary_crc": "0x0"
-        },
-        "interface_ports": {
-          "m_axis": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
-            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-            "parameters": {
-              "TDATA_NUM_BYTES": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TDEST_WIDTH": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TID_WIDTH": {
-                "value": "8",
-                "value_src": "constant"
-              },
-              "TUSER_WIDTH": {
-                "value": "16",
-                "value_src": "constant"
-              },
-              "HAS_TREADY": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "HAS_TSTRB": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TKEEP": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TLAST": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            },
-            "port_maps": {
-              "TID": {
-                "physical_name": "m_axis_tid",
-                "direction": "O",
-                "left": "7",
-                "right": "0"
-              },
-              "TDEST": {
-                "physical_name": "m_axis_tdest",
-                "direction": "O",
-                "left": "3",
-                "right": "0"
-              },
-              "TDATA": {
-                "physical_name": "m_axis_tdata",
-                "direction": "O",
-                "left": "31",
-                "right": "0"
-              },
-              "TLAST": {
-                "physical_name": "m_axis_tlast",
-                "direction": "O"
-              },
-              "TUSER": {
-                "physical_name": "m_axis_tuser",
-                "direction": "O",
-                "left": "15",
-                "right": "0"
-              },
-              "TVALID": {
-                "physical_name": "m_axis_tvalid",
-                "direction": "O"
-              },
-              "TREADY": {
-                "physical_name": "m_axis_tready",
-                "direction": "I"
-              }
-            }
-          }
-        },
-        "ports": {
-          "aclk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "m_axis",
-                "value_src": "constant"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "aresetn",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "aresetn": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "constant"
-              }
-            }
-          },
-          "ctrl": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "overflow": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          }
-        }
-      },
-      "axis_ramp_1": {
-        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
-        "xci_name": "kria_bd_axis_ramp_0_1",
-        "xci_path": "ip\\kria_bd_axis_ramp_0_1\\kria_bd_axis_ramp_0_1.xci",
-        "inst_hier_path": "axis_ramp_1",
-        "parameters": {
-          "CHANNEL": {
-            "value": "2"
-          }
-        },
-        "reference_info": {
-          "ref_type": "unknown",
-          "ref_name": "axis_ramp",
-          "boundary_crc": "0x0"
-        },
-        "interface_ports": {
-          "m_axis": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
-            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-            "parameters": {
-              "TDATA_NUM_BYTES": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TDEST_WIDTH": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TID_WIDTH": {
-                "value": "8",
-                "value_src": "constant"
-              },
-              "TUSER_WIDTH": {
-                "value": "16",
-                "value_src": "constant"
-              },
-              "HAS_TREADY": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "HAS_TSTRB": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TKEEP": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TLAST": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            },
-            "port_maps": {
-              "TID": {
-                "physical_name": "m_axis_tid",
-                "direction": "O",
-                "left": "7",
-                "right": "0"
-              },
-              "TDEST": {
-                "physical_name": "m_axis_tdest",
-                "direction": "O",
-                "left": "3",
-                "right": "0"
-              },
-              "TDATA": {
-                "physical_name": "m_axis_tdata",
-                "direction": "O",
-                "left": "31",
-                "right": "0"
-              },
-              "TLAST": {
-                "physical_name": "m_axis_tlast",
-                "direction": "O"
-              },
-              "TUSER": {
-                "physical_name": "m_axis_tuser",
-                "direction": "O",
-                "left": "15",
-                "right": "0"
-              },
-              "TVALID": {
-                "physical_name": "m_axis_tvalid",
-                "direction": "O"
-              },
-              "TREADY": {
-                "physical_name": "m_axis_tready",
-                "direction": "I"
-              }
-            }
-          }
-        },
-        "ports": {
-          "aclk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "m_axis",
-                "value_src": "constant"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "aresetn",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "aresetn": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "constant"
-              }
-            }
-          },
-          "ctrl": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "overflow": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          }
-        }
-      },
-      "axis_ramp_2": {
-        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
-        "xci_name": "kria_bd_axis_ramp_1_0",
-        "xci_path": "ip\\kria_bd_axis_ramp_1_0\\kria_bd_axis_ramp_1_0.xci",
-        "inst_hier_path": "axis_ramp_2",
-        "parameters": {
-          "CHANNEL": {
-            "value": "3"
-          }
-        },
-        "reference_info": {
-          "ref_type": "unknown",
-          "ref_name": "axis_ramp",
-          "boundary_crc": "0x0"
-        },
-        "interface_ports": {
-          "m_axis": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
-            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-            "parameters": {
-              "TDATA_NUM_BYTES": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TDEST_WIDTH": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TID_WIDTH": {
-                "value": "8",
-                "value_src": "constant"
-              },
-              "TUSER_WIDTH": {
-                "value": "16",
-                "value_src": "constant"
-              },
-              "HAS_TREADY": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "HAS_TSTRB": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TKEEP": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TLAST": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            },
-            "port_maps": {
-              "TID": {
-                "physical_name": "m_axis_tid",
-                "direction": "O",
-                "left": "7",
-                "right": "0"
-              },
-              "TDEST": {
-                "physical_name": "m_axis_tdest",
-                "direction": "O",
-                "left": "3",
-                "right": "0"
-              },
-              "TDATA": {
-                "physical_name": "m_axis_tdata",
-                "direction": "O",
-                "left": "31",
-                "right": "0"
-              },
-              "TLAST": {
-                "physical_name": "m_axis_tlast",
-                "direction": "O"
-              },
-              "TUSER": {
-                "physical_name": "m_axis_tuser",
-                "direction": "O",
-                "left": "15",
-                "right": "0"
-              },
-              "TVALID": {
-                "physical_name": "m_axis_tvalid",
-                "direction": "O"
-              },
-              "TREADY": {
-                "physical_name": "m_axis_tready",
-                "direction": "I"
-              }
-            }
-          }
-        },
-        "ports": {
-          "aclk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "m_axis",
-                "value_src": "constant"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "aresetn",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "aresetn": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "constant"
-              }
-            }
-          },
-          "ctrl": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "overflow": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          }
-        }
-      },
-      "axis_ramp_3": {
-        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
-        "xci_name": "kria_bd_axis_ramp_2_0",
-        "xci_path": "ip\\kria_bd_axis_ramp_2_0\\kria_bd_axis_ramp_2_0.xci",
-        "inst_hier_path": "axis_ramp_3",
-        "parameters": {
-          "CHANNEL": {
-            "value": "4"
-          }
-        },
-        "reference_info": {
-          "ref_type": "unknown",
-          "ref_name": "axis_ramp",
-          "boundary_crc": "0x0"
-        },
-        "interface_ports": {
-          "m_axis": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
-            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-            "parameters": {
-              "TDATA_NUM_BYTES": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TDEST_WIDTH": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TID_WIDTH": {
-                "value": "8",
-                "value_src": "constant"
-              },
-              "TUSER_WIDTH": {
-                "value": "16",
-                "value_src": "constant"
-              },
-              "HAS_TREADY": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "HAS_TSTRB": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TKEEP": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TLAST": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            },
-            "port_maps": {
-              "TID": {
-                "physical_name": "m_axis_tid",
-                "direction": "O",
-                "left": "7",
-                "right": "0"
-              },
-              "TDEST": {
-                "physical_name": "m_axis_tdest",
-                "direction": "O",
-                "left": "3",
-                "right": "0"
-              },
-              "TDATA": {
-                "physical_name": "m_axis_tdata",
-                "direction": "O",
-                "left": "31",
-                "right": "0"
-              },
-              "TLAST": {
-                "physical_name": "m_axis_tlast",
-                "direction": "O"
-              },
-              "TUSER": {
-                "physical_name": "m_axis_tuser",
-                "direction": "O",
-                "left": "15",
-                "right": "0"
-              },
-              "TVALID": {
-                "physical_name": "m_axis_tvalid",
-                "direction": "O"
-              },
-              "TREADY": {
-                "physical_name": "m_axis_tready",
-                "direction": "I"
-              }
-            }
-          }
-        },
-        "ports": {
-          "aclk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "m_axis",
-                "value_src": "constant"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "aresetn",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "aresetn": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "constant"
-              }
-            }
-          },
-          "ctrl": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "overflow": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          }
-        }
-      },
-      "axis_ramp_4": {
-        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
-        "xci_name": "kria_bd_axis_ramp_3_0",
-        "xci_path": "ip\\kria_bd_axis_ramp_3_0\\kria_bd_axis_ramp_3_0.xci",
-        "inst_hier_path": "axis_ramp_4",
-        "parameters": {
-          "CHANNEL": {
-            "value": "5"
-          }
-        },
-        "reference_info": {
-          "ref_type": "unknown",
-          "ref_name": "axis_ramp",
-          "boundary_crc": "0x0"
-        },
-        "interface_ports": {
-          "m_axis": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
-            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-            "parameters": {
-              "TDATA_NUM_BYTES": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TDEST_WIDTH": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TID_WIDTH": {
-                "value": "8",
-                "value_src": "constant"
-              },
-              "TUSER_WIDTH": {
-                "value": "16",
-                "value_src": "constant"
-              },
-              "HAS_TREADY": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "HAS_TSTRB": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TKEEP": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TLAST": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            },
-            "port_maps": {
-              "TID": {
-                "physical_name": "m_axis_tid",
-                "direction": "O",
-                "left": "7",
-                "right": "0"
-              },
-              "TDEST": {
-                "physical_name": "m_axis_tdest",
-                "direction": "O",
-                "left": "3",
-                "right": "0"
-              },
-              "TDATA": {
-                "physical_name": "m_axis_tdata",
-                "direction": "O",
-                "left": "31",
-                "right": "0"
-              },
-              "TLAST": {
-                "physical_name": "m_axis_tlast",
-                "direction": "O"
-              },
-              "TUSER": {
-                "physical_name": "m_axis_tuser",
-                "direction": "O",
-                "left": "15",
-                "right": "0"
-              },
-              "TVALID": {
-                "physical_name": "m_axis_tvalid",
-                "direction": "O"
-              },
-              "TREADY": {
-                "physical_name": "m_axis_tready",
-                "direction": "I"
-              }
-            }
-          }
-        },
-        "ports": {
-          "aclk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "m_axis",
-                "value_src": "constant"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "aresetn",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "aresetn": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "constant"
-              }
-            }
-          },
-          "ctrl": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "overflow": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          }
-        }
-      },
-      "axis_ramp_5": {
-        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
-        "xci_name": "kria_bd_axis_ramp_4_0",
-        "xci_path": "ip\\kria_bd_axis_ramp_4_0\\kria_bd_axis_ramp_4_0.xci",
-        "inst_hier_path": "axis_ramp_5",
-        "parameters": {
-          "CHANNEL": {
-            "value": "6"
-          }
-        },
-        "reference_info": {
-          "ref_type": "unknown",
-          "ref_name": "axis_ramp",
-          "boundary_crc": "0x0"
-        },
-        "interface_ports": {
-          "m_axis": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
-            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-            "parameters": {
-              "TDATA_NUM_BYTES": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TDEST_WIDTH": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TID_WIDTH": {
-                "value": "8",
-                "value_src": "constant"
-              },
-              "TUSER_WIDTH": {
-                "value": "16",
-                "value_src": "constant"
-              },
-              "HAS_TREADY": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "HAS_TSTRB": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TKEEP": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TLAST": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            },
-            "port_maps": {
-              "TID": {
-                "physical_name": "m_axis_tid",
-                "direction": "O",
-                "left": "7",
-                "right": "0"
-              },
-              "TDEST": {
-                "physical_name": "m_axis_tdest",
-                "direction": "O",
-                "left": "3",
-                "right": "0"
-              },
-              "TDATA": {
-                "physical_name": "m_axis_tdata",
-                "direction": "O",
-                "left": "31",
-                "right": "0"
-              },
-              "TLAST": {
-                "physical_name": "m_axis_tlast",
-                "direction": "O"
-              },
-              "TUSER": {
-                "physical_name": "m_axis_tuser",
-                "direction": "O",
-                "left": "15",
-                "right": "0"
-              },
-              "TVALID": {
-                "physical_name": "m_axis_tvalid",
-                "direction": "O"
-              },
-              "TREADY": {
-                "physical_name": "m_axis_tready",
-                "direction": "I"
-              }
-            }
-          }
-        },
-        "ports": {
-          "aclk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "m_axis",
-                "value_src": "constant"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "aresetn",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "aresetn": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "constant"
-              }
-            }
-          },
-          "ctrl": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "overflow": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          }
-        }
-      },
-      "axis_ramp_6": {
-        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
-        "xci_name": "kria_bd_axis_ramp_5_0",
-        "xci_path": "ip\\kria_bd_axis_ramp_5_0\\kria_bd_axis_ramp_5_0.xci",
-        "inst_hier_path": "axis_ramp_6",
-        "parameters": {
-          "CHANNEL": {
-            "value": "7"
-          }
-        },
-        "reference_info": {
-          "ref_type": "unknown",
-          "ref_name": "axis_ramp",
-          "boundary_crc": "0x0"
-        },
-        "interface_ports": {
-          "m_axis": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
-            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-            "parameters": {
-              "TDATA_NUM_BYTES": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TDEST_WIDTH": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TID_WIDTH": {
-                "value": "8",
-                "value_src": "constant"
-              },
-              "TUSER_WIDTH": {
-                "value": "16",
-                "value_src": "constant"
-              },
-              "HAS_TREADY": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "HAS_TSTRB": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TKEEP": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TLAST": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            },
-            "port_maps": {
-              "TID": {
-                "physical_name": "m_axis_tid",
-                "direction": "O",
-                "left": "7",
-                "right": "0"
-              },
-              "TDEST": {
-                "physical_name": "m_axis_tdest",
-                "direction": "O",
-                "left": "3",
-                "right": "0"
-              },
-              "TDATA": {
-                "physical_name": "m_axis_tdata",
-                "direction": "O",
-                "left": "31",
-                "right": "0"
-              },
-              "TLAST": {
-                "physical_name": "m_axis_tlast",
-                "direction": "O"
-              },
-              "TUSER": {
-                "physical_name": "m_axis_tuser",
-                "direction": "O",
-                "left": "15",
-                "right": "0"
-              },
-              "TVALID": {
-                "physical_name": "m_axis_tvalid",
-                "direction": "O"
-              },
-              "TREADY": {
-                "physical_name": "m_axis_tready",
-                "direction": "I"
-              }
-            }
-          }
-        },
-        "ports": {
-          "aclk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "m_axis",
-                "value_src": "constant"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "aresetn",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "aresetn": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "constant"
-              }
-            }
-          },
-          "ctrl": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "overflow": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          }
-        }
-      },
-      "axis_ramp_7": {
-        "vlnv": "xilinx.com:module_ref:axis_ramp:1.0",
-        "xci_name": "kria_bd_axis_ramp_6_0",
-        "xci_path": "ip\\kria_bd_axis_ramp_6_0\\kria_bd_axis_ramp_6_0.xci",
-        "inst_hier_path": "axis_ramp_7",
-        "parameters": {
-          "CHANNEL": {
-            "value": "8"
-          }
-        },
-        "reference_info": {
-          "ref_type": "unknown",
-          "ref_name": "axis_ramp",
-          "boundary_crc": "0x0"
-        },
-        "interface_ports": {
-          "m_axis": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
-            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-            "parameters": {
-              "TDATA_NUM_BYTES": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TDEST_WIDTH": {
-                "value": "4",
-                "value_src": "constant"
-              },
-              "TID_WIDTH": {
-                "value": "8",
-                "value_src": "constant"
-              },
-              "TUSER_WIDTH": {
-                "value": "16",
-                "value_src": "constant"
-              },
-              "HAS_TREADY": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "HAS_TSTRB": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TKEEP": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TLAST": {
-                "value": "1",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            },
-            "port_maps": {
-              "TID": {
-                "physical_name": "m_axis_tid",
-                "direction": "O",
-                "left": "7",
-                "right": "0"
-              },
-              "TDEST": {
-                "physical_name": "m_axis_tdest",
-                "direction": "O",
-                "left": "3",
-                "right": "0"
-              },
-              "TDATA": {
-                "physical_name": "m_axis_tdata",
-                "direction": "O",
-                "left": "31",
-                "right": "0"
-              },
-              "TLAST": {
-                "physical_name": "m_axis_tlast",
-                "direction": "O"
-              },
-              "TUSER": {
-                "physical_name": "m_axis_tuser",
-                "direction": "O",
-                "left": "15",
-                "right": "0"
-              },
-              "TVALID": {
-                "physical_name": "m_axis_tvalid",
-                "direction": "O"
-              },
-              "TREADY": {
-                "physical_name": "m_axis_tready",
-                "direction": "I"
-              }
-            }
-          }
-        },
-        "ports": {
-          "aclk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "m_axis",
-                "value_src": "constant"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "aresetn",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "99999000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "kria_bd_clk_wiz_0_0_clk_out1",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "aresetn": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "constant"
-              }
-            }
-          },
-          "ctrl": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "overflow": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          }
-        }
-      },
-      "axis_data_fifo_0": {
-        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
-        "xci_name": "kria_bd_axis_data_fifo_0_0",
-        "xci_path": "ip\\kria_bd_axis_data_fifo_0_0\\kria_bd_axis_data_fifo_0_0.xci",
-        "inst_hier_path": "axis_data_fifo_0",
-        "parameters": {
-          "FIFO_DEPTH": {
-            "value": "2048"
-          },
-          "FIFO_MODE": {
-            "value": "2"
-          }
-        }
-      },
-      "axis_data_fifo_1": {
-        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
-        "xci_name": "kria_bd_axis_data_fifo_0_1",
-        "xci_path": "ip\\kria_bd_axis_data_fifo_0_1\\kria_bd_axis_data_fifo_0_1.xci",
-        "inst_hier_path": "axis_data_fifo_1",
-        "parameters": {
-          "FIFO_DEPTH": {
-            "value": "2048"
-          },
-          "FIFO_MODE": {
-            "value": "2"
-          }
-        }
-      },
-      "axis_data_fifo_2": {
-        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
-        "xci_name": "kria_bd_axis_data_fifo_1_0",
-        "xci_path": "ip\\kria_bd_axis_data_fifo_1_0\\kria_bd_axis_data_fifo_1_0.xci",
-        "inst_hier_path": "axis_data_fifo_2",
-        "parameters": {
-          "FIFO_DEPTH": {
-            "value": "2048"
-          },
-          "FIFO_MODE": {
-            "value": "2"
-          }
-        }
-      },
-      "axis_data_fifo_3": {
-        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
-        "xci_name": "kria_bd_axis_data_fifo_2_0",
-        "xci_path": "ip\\kria_bd_axis_data_fifo_2_0\\kria_bd_axis_data_fifo_2_0.xci",
-        "inst_hier_path": "axis_data_fifo_3",
-        "parameters": {
-          "FIFO_DEPTH": {
-            "value": "2048"
-          },
-          "FIFO_MODE": {
-            "value": "2"
-          }
-        }
-      },
-      "axis_data_fifo_4": {
-        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
-        "xci_name": "kria_bd_axis_data_fifo_3_0",
-        "xci_path": "ip\\kria_bd_axis_data_fifo_3_0\\kria_bd_axis_data_fifo_3_0.xci",
-        "inst_hier_path": "axis_data_fifo_4",
-        "parameters": {
-          "FIFO_DEPTH": {
-            "value": "2048"
-          },
-          "FIFO_MODE": {
-            "value": "2"
-          }
-        }
-      },
-      "axis_data_fifo_5": {
-        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
-        "xci_name": "kria_bd_axis_data_fifo_4_0",
-        "xci_path": "ip\\kria_bd_axis_data_fifo_4_0\\kria_bd_axis_data_fifo_4_0.xci",
-        "inst_hier_path": "axis_data_fifo_5",
-        "parameters": {
-          "FIFO_DEPTH": {
-            "value": "2048"
-          },
-          "FIFO_MODE": {
-            "value": "2"
-          }
-        }
-      },
-      "axis_data_fifo_6": {
-        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
-        "xci_name": "kria_bd_axis_data_fifo_5_0",
-        "xci_path": "ip\\kria_bd_axis_data_fifo_5_0\\kria_bd_axis_data_fifo_5_0.xci",
-        "inst_hier_path": "axis_data_fifo_6",
-        "parameters": {
-          "FIFO_DEPTH": {
-            "value": "2048"
-          },
-          "FIFO_MODE": {
-            "value": "2"
-          }
-        }
-      },
-      "axis_data_fifo_7": {
-        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
-        "xci_name": "kria_bd_axis_data_fifo_6_0",
-        "xci_path": "ip\\kria_bd_axis_data_fifo_6_0\\kria_bd_axis_data_fifo_6_0.xci",
-        "inst_hier_path": "axis_data_fifo_7",
-        "parameters": {
-          "FIFO_DEPTH": {
-            "value": "2048"
-          },
-          "FIFO_MODE": {
-            "value": "2"
-          }
-        }
-      },
-      "axis_switch_0": {
-        "vlnv": "xilinx.com:ip:axis_switch:1.1",
-        "xci_name": "kria_bd_axis_switch_0_0",
-        "xci_path": "ip\\kria_bd_axis_switch_0_0\\kria_bd_axis_switch_0_0.xci",
-        "inst_hier_path": "axis_switch_0",
-        "parameters": {
-          "ARB_ON_MAX_XFERS": {
-            "value": "0"
-          },
-          "ARB_ON_TLAST": {
-            "value": "1"
-          },
-          "M00_AXIS_HIGHTDEST": {
-            "value": "0x00000007"
-          },
-          "NUM_SI": {
             "value": "8"
           }
         }
@@ -4658,38 +4681,6 @@
       }
     },
     "nets": {
-      "Net": {
-        "ports": [
-          "proc_sys_reset_1/peripheral_aresetn",
-          "axis_ramp_7/aresetn",
-          "axis_ramp_6/aresetn",
-          "axis_ramp_5/aresetn",
-          "axis_ramp_4/aresetn",
-          "axis_ramp_3/aresetn",
-          "axis_ramp_2/aresetn",
-          "axis_ramp_1/aresetn",
-          "axis_ramp_0/aresetn",
-          "axis_data_fifo_0/s_axis_aresetn",
-          "axis_data_fifo_1/s_axis_aresetn",
-          "axis_data_fifo_2/s_axis_aresetn",
-          "axis_data_fifo_3/s_axis_aresetn",
-          "axis_data_fifo_4/s_axis_aresetn",
-          "axis_data_fifo_5/s_axis_aresetn",
-          "axis_data_fifo_6/s_axis_aresetn",
-          "axis_data_fifo_7/s_axis_aresetn",
-          "axis_switch_0/aresetn",
-          "ramp_gpio/s_axi_aresetn",
-          "ovf_gpio/s_axi_aresetn",
-          "axi_mcdma_0/axi_resetn",
-          "axi_mem_intercon/S01_ARESETN",
-          "axi_mem_intercon/M00_ARESETN",
-          "axi_mem_intercon/S00_ARESETN",
-          "axi_mem_intercon/ARESETN",
-          "ps8_0_axi_periph/M04_ARESETN",
-          "ps8_0_axi_periph/M03_ARESETN",
-          "ps8_0_axi_periph/M02_ARESETN"
-        ]
-      },
       "axi_intc_0_irq": {
         "ports": [
           "axi_intc_0/irq",
@@ -4798,33 +4789,33 @@
           "proc_sys_reset_1/slowest_sync_clk",
           "zynq_ultra_ps_e_0/saxihp0_fpd_aclk",
           "axis_ramp_0/aclk",
+          "axis_data_fifo_0/s_axis_aclk",
           "axis_ramp_1/aclk",
+          "axis_data_fifo_1/s_axis_aclk",
           "axis_ramp_2/aclk",
+          "axis_data_fifo_2/s_axis_aclk",
           "axis_ramp_3/aclk",
+          "axis_data_fifo_3/s_axis_aclk",
           "axis_ramp_4/aclk",
+          "axis_data_fifo_4/s_axis_aclk",
           "axis_ramp_5/aclk",
+          "axis_data_fifo_5/s_axis_aclk",
           "axis_ramp_6/aclk",
+          "axis_data_fifo_6/s_axis_aclk",
           "axis_ramp_7/aclk",
           "axis_data_fifo_7/s_axis_aclk",
-          "axis_data_fifo_6/s_axis_aclk",
-          "axis_data_fifo_5/s_axis_aclk",
-          "axis_data_fifo_4/s_axis_aclk",
-          "axis_data_fifo_3/s_axis_aclk",
-          "axis_data_fifo_2/s_axis_aclk",
-          "axis_data_fifo_1/s_axis_aclk",
-          "axis_data_fifo_0/s_axis_aclk",
           "axis_switch_0/aclk",
-          "ramp_gpio/s_axi_aclk",
-          "ovf_gpio/s_axi_aclk",
+          "ps8_0_axi_periph/M02_ACLK",
+          "ps8_0_axi_periph/M03_ACLK",
+          "ps8_0_axi_periph/M04_ACLK",
           "axi_mem_intercon/ACLK",
-          "axi_mem_intercon/S00_ACLK",
           "axi_mem_intercon/M00_ACLK",
+          "axi_mem_intercon/S00_ACLK",
           "axi_mem_intercon/S01_ACLK",
           "axi_mcdma_0/s_axi_aclk",
           "axi_mcdma_0/s_axi_lite_aclk",
-          "ps8_0_axi_periph/M04_ACLK",
-          "ps8_0_axi_periph/M03_ACLK",
-          "ps8_0_axi_periph/M02_ACLK"
+          "ramp_gpio/s_axi_aclk",
+          "ovf_gpio/s_axi_aclk"
         ]
       },
       "clk_wiz_0_clk_out2": {
@@ -4856,6 +4847,38 @@
         "ports": [
           "concat_ovf_lo/dout",
           "ramp_gpio/gpio2_io_i"
+        ]
+      },
+      "proc_sys_reset_1_peripheral_aresetn": {
+        "ports": [
+          "proc_sys_reset_1/peripheral_aresetn",
+          "axis_ramp_0/aresetn",
+          "axis_data_fifo_0/s_axis_aresetn",
+          "axis_ramp_1/aresetn",
+          "axis_data_fifo_1/s_axis_aresetn",
+          "axis_ramp_2/aresetn",
+          "axis_data_fifo_2/s_axis_aresetn",
+          "axis_ramp_3/aresetn",
+          "axis_data_fifo_3/s_axis_aresetn",
+          "axis_ramp_4/aresetn",
+          "axis_data_fifo_4/s_axis_aresetn",
+          "axis_ramp_5/aresetn",
+          "axis_data_fifo_5/s_axis_aresetn",
+          "axis_ramp_6/aresetn",
+          "axis_data_fifo_6/s_axis_aresetn",
+          "axis_ramp_7/aresetn",
+          "axis_data_fifo_7/s_axis_aresetn",
+          "axis_switch_0/aresetn",
+          "ps8_0_axi_periph/M02_ARESETN",
+          "ps8_0_axi_periph/M03_ARESETN",
+          "ps8_0_axi_periph/M04_ARESETN",
+          "axi_mem_intercon/ARESETN",
+          "axi_mem_intercon/M00_ARESETN",
+          "axi_mem_intercon/S00_ARESETN",
+          "axi_mem_intercon/S01_ARESETN",
+          "axi_mcdma_0/axi_resetn",
+          "ramp_gpio/s_axi_aresetn",
+          "ovf_gpio/s_axi_aresetn"
         ]
       },
       "proc_sys_reset_2_peripheral_aresetn": {

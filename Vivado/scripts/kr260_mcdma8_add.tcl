@@ -99,8 +99,12 @@ for {set n 0} {$n < $NRAMPS} {incr n} {
 }
 connect_bd_net [get_bd_pins $irq/dout] [get_bd_pins $ps/pl_ps_irq1]
 
-# --- Switch: route by TDEST 0..7, re-arbitrate only at TLAST (needs the inherited TLAST) -------
+# --- Switch: route by TDEST 0..7, re-arbitrate only at TLAST -------------------------------------
+# HAS_TLAST and TDEST_WIDTH are set by hand, not left to propagation: the .bd only stores
+# user-set values, and when a clean project loads it (Hog CREATE), ARB_ON_TLAST is applied
+# before TLAST propagates from the FIFOs, so Vivado ignores it and ARB_ON_MAX_XFERS = 0 fails.
 validate_bd_design -quiet
+set_property -dict [list CONFIG.HAS_TLAST {1} CONFIG.TDEST_WIDTH {4}] $sw
 set_property -dict [list CONFIG.ARB_ON_TLAST {1}] $sw
 set_property -dict [list CONFIG.ARB_ON_MAX_XFERS {0} CONFIG.M00_AXIS_HIGHTDEST {0x00000007}] $sw
 
@@ -113,5 +117,5 @@ set_property offset 0x80040000 [get_bd_addr_segs zynq_ultra_ps_e_0/Data/SEG_uf_l
 assign_bd_address ;# the MCDMA's SG and S2MM spaces -> HP0 (DDR low and high)
 
 validate_bd_design
-foreach p {CONFIG.ARB_ON_TLAST CONFIG.ARB_ON_MAX_XFERS CONFIG.M00_AXIS_HIGHTDEST} { puts "SWITCH: $p = [get_property $p $sw]" }
+foreach p {CONFIG.HAS_TLAST CONFIG.ARB_ON_TLAST CONFIG.ARB_ON_MAX_XFERS CONFIG.M00_AXIS_HIGHTDEST} { puts "SWITCH: $p = [get_property $p $sw]" }
 save_bd_design

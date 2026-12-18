@@ -1,0 +1,14 @@
+# Files that run or are compiled on the board (Linux) or in Git Bash keep LF line endings,
+# even on Windows with core.autocrlf=true: with CRLF, sh fails with "$'do\r'" on the board.
+*.sh        text eol=lf
+*.dtsi      text eol=lf
+*.json      text eol=lf
+*.c         text eol=lf
+*.h         text eol=lf
+Makefile    text eol=lf
+
+# Build products are binary
+*.bit       binary
+*.bin       binary
+*.xsa       binary
+*.png       binary

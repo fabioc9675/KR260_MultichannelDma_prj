@@ -49,20 +49,41 @@ placa. El tutorial **no** menciona ese repo, sus iteraciones ni las placas PYNQ.
   `post-creation.tcl`; `synth_flow_mode` es propiedad del `.bd`. Riesgo sin probar: IP *locked* en
   un clon limpio (Hog genera los IP antes de `post-creation.tcl`).
 - Switch: `ARB_ON_TLAST` 1, `ARB_ON_MAX_XFERS` 0, High TDEST 0x7; tras editar el BD revisar los
-  parámetros no de fábrica. FIFO en modo paquete.
+  parámetros no de fábrica. FIFO en modo paquete. **`HAS_TLAST` 1 y `TDEST_WIDTH` 4 fijados a mano**:
+  el `.bd` solo guarda valores de usuario y, al recrear (CREATE limpio), Vivado aplica
+  `ARB_ON_TLAST` antes de propagar TLAST, lo ignora y `ARB_ON_MAX_XFERS` 0 da error (probado en batch).
+- Orden de compilación: Hog lo deja en manual (`DisplayOnly`) tras fijar el top, y en manual Vivado
+  ignora los *module references* (`axis_ramp`). Con el orden en manual el `.bd` guarda las rampas con
+  `ref_type: unknown` y un clon limpio no las reconstruye; con `All` quedan `hdl`.
+  `post-creation.tcl` pone `source_mgmt_mode All`.
+- `hog.conf`: `[synth_1] AUTO_INCREMENTAL_CHECKPOINT=0`, `[impl_1] BIN_FILE=1`; `platform.extensible`
+  (`DSAExtensible`) va en `post-creation.tcl` porque el check de Hog la da por inválida. Nunca
+  *Recreate hog.conf* (rompe BOARD_PART). El XSA de Hog sale `-fixed` igualmente.
 - Mapa del `.bd`: MCDMA 0x8001_0000, ovf_gpio 0x8002_0000, ramp_gpio 0x8003_0000, LEDs 0x8004_0000;
   IRQ `pl_ps_irq1` = GIC 136..143 (SPI 104..111).
-- `.bit.bin` con `bootgen -arch zynqmp -process_bitstream bin`; `.dtbo` con `dtc -@` **en la placa**;
+- `.bit.bin` = el `.bit` de Vivado **solo renombrado** (el cargador de la ZynqMP acepta la cabecera;
+  probado 2026-12-17, sin `bootgen` ni `-bin_file`); `.dtbo` con `dtc -@` **en la placa**;
   `xmutil unloadapp` / `loadapp kr260_mcdma8`; `uio_bind.sh` (driver_override). No dar al MCDMA un
-  `compatible` de `xilinx_dma`. `scp -O`.
+  `compatible` de `xilinx_dma`. `scp -O`. `.gitattributes` fuerza LF en `.sh/.dtsi/.json/.c/.h/Makefile`
+  (con `core.autocrlf=true` un clon de Windows rompía `uio_bind.sh` en la placa).
+- Build: no hacer clic ni seleccionar texto en la ventana del WORKFLOW (pausa Vivado; pareció un
+  cuelgue de Hog tras la síntesis). Todo build sale `-dirty`: Vivado reescribe
+  `BD/kria_bd/hdl/kria_bd_wrapper.vhd` (fecha y orden de puertos); pendiente moverlo a `src/`.
 - Resultados de referencia: `ramp_test` 8/8 en 4102 µs; `stream8` P 16, coalescing 8: 250 IRQs/canal,
   CPU ~15 %; S2MM sostenido ~381 MB/s (P 8 pierde ~4,7 %).
 
 ## Estado
 
 - [x] Repo creado: estructura Hog en `Vivado/`, archivos base copiados (HDL, BD, scripts, overlay, C).
-- [ ] `./Vivado/hog.sh CREATE kr260_mcdma8` y WORKFLOW desde clon limpio; XSA en `Vivado/Products/`.
-- [ ] Scripts para generar `.bit.bin` + `.dtbo` y paquete para `xmutil`.
-- [ ] Tutorial en `docs/` con el formato del ICTP.
+- [x] `WORKFLOW -recreate` desde cero (2026-12-17): rampas `hdl`, switch con `HAS_TLAST`, síntesis
+  Global; WNS +1,017 ns; `.bit` y XSA en `Vivado/Products/` (build `-dirty`, previo al commit;
+  repetir tras el commit para una versión limpia). Una vez la exportación del XSA dio segfault
+  en la segunda instancia de Vivado; al repetir funcionó.
+- [x] Prueba en la placa desde clon limpio (2026-12-17): `ramp_test` 8/8 en 4102 µs; `stream8 16 8`
+  2000/2000 por canal, 250 IRQs/canal, 0 descartados, 200 MB/s, CPU 15,9 %.
+- [ ] Script que arme el paquete para `xmutil` (`.bit` renombrado, `.dtsi`, `shell.json`).
+- [ ] Tutorial en `docs/` con el formato del ICTP: borrador en inglés en `docs/KR260_MCDMA_Lab.md`
+  (camino A por comando / B en la GUI), en commit con las figuras 01 y 02. Faltan las otras 14 capturas (`docs/images/`, marcadas con
+  `<!-- SCREENSHOT NN -->`) y contrastarlo con el Lab 2 del ICTP (GitLab dio 429 al leerlo).
 
 Actualiza esta sección al cerrar cada etapa.

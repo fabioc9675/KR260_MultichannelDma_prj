@@ -66,3 +66,7 @@ Linux/mcdma/ramp_test
 Linux/mcdma/stream8
 Linux/mcdma/sim_ramp_test
 Linux/mcdma/sim_stream8
+
+# Vivado crash dumps
+hs_err_pid*.dmp
+hs_err_pid*.log
