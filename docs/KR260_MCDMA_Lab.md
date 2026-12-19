@@ -41,13 +41,11 @@ kr260_som
 ### Get the repository
 
 The Vivado project is managed with **Hog** (*HDL on git*), which is a git submodule. Clone with
-the submodules and work on the `devFabian` branch:
+the submodules:
 
 ```bash
 git clone --recurse-submodules https://github.com/fabioc9675/KR260_MultichannelDma_prj.git
 cd KR260_MultichannelDma_prj
-git checkout devFabian
-git submodule update --init
 ls Vivado/Hog/Tcl/launch.tcl
 ```
 
@@ -70,7 +68,7 @@ The hardware can be built in two ways. Both give the same bitstream.
 
 | Path                             | What you do                                                                                                                                             | Time                | Go to                                                        |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------ |
-| **A. Short (by command)**  | One command recreates the Vivado project from the repository and builds the bitstream. You read the design description but do not draw the block design | ~25 min, unattended | [Hardware, path A](#path-a-build-by-command)                  |
+| **A. Short (by command)**  | One command recreates the Vivado project from the repository and builds the bitstream. You read the design description but do not draw the block design | ~15 min, unattended | [Hardware, path A](#path-a-build-by-command)                  |
 | **B. Manual (in the GUI)** | You create the block design yourself, block by block, check it, and build the bitstream                                                                 | 2–3 h              | [Hardware, path B](#path-b-build-the-block-design-in-the-gui) |
 
 If this is your first time with the AXI MCDMA, choose **B**: building the block design is the
@@ -890,7 +888,6 @@ What to look for:
 
 <!-- SCREENSHOT 14: terminal with the output of the board image check. -->
 
-![Board check](images/14_board_check.png)
 
 ### Step 12. Name the bitstream for the FPGA Manager
 
@@ -988,7 +985,6 @@ their labels:
 
 <!-- SCREENSHOT 15: terminal with xmutil loadapp, uio_bind.sh and /proc/interrupts. -->
 
-![Design loaded](images/15_loadapp_uio.png)
 
 6. Compile the programs:
 
@@ -1087,7 +1083,6 @@ Each `s2mm_chN` line of `/proc/interrupts` must go up by exactly **250** (2000 p
 
 <!-- SCREENSHOT 16: terminal with stream8 PASS and /proc/interrupts before and after. -->
 
-![stream8 test 1](images/16_stream8_pass.png)
 
 #### Test 2: interrupt coalescing and CPU load
 
