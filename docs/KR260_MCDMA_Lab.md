@@ -17,7 +17,7 @@ and a C program in Linux user space that keeps them all flowing, without writing
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Board    | **AMD Kria KR260** Robotics Starter Kit, power supply, Ethernet cable (USB-UART at 115200 is optional)                                                                                                                                                                                                                                                                        |
 | SD card  | **PetaLinux 2022.2** image for the K26/KR260 (`Kria_Petalinux_OS`, or the `xilinx-kr260-starterkit` image). It must have `fpgautil`, `xmutil`, `gcc`, `make`, `dtc`, **XRT** with the `zocl` driver, the `uio_pdrv_genirq` driver and a large CMA (`cma=900M`). You do **not** need to rebuild PetaLinux: **step 11 checks your image** |
-| PC       | Windows with **Vivado 2022.2** and **Git for Windows** (Git Bash)                                                                                                                                                                                                                                                         |
+| PC       | Windows with **Vivado 2022.2** and **Git for Windows** (Git Bash)                                                                                                                                                                                                                                                                                                       |
 | Accounts | User `petalinux` on the board, with its `sudo` password                                                                                                                                                                                                                                                                                                                         |
 
 The KR260 board files (`kr260_som`, `kr260_carrier`) come with Vivado 2022.2. Check them in
@@ -41,13 +41,11 @@ kr260_som
 ### Get the repository
 
 The Vivado project is managed with **Hog** (*HDL on git*), which is a git submodule. Clone with
-the submodules and work on the `devFabian` branch:
+the submodules:
 
 ```bash
 git clone --recurse-submodules https://github.com/fabioc9675/KR260_MultichannelDma_prj.git
 cd KR260_MultichannelDma_prj
-git checkout devFabian
-git submodule update --init
 ls Vivado/Hog/Tcl/launch.tcl
 ```
 
@@ -70,7 +68,7 @@ The hardware can be built in two ways. Both give the same bitstream.
 
 | Path                             | What you do                                                                                                                                             | Time                | Go to                                                        |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------ |
-| **A. Short (by command)**  | One command recreates the Vivado project from the repository and builds the bitstream. You read the design description but do not draw the block design | ~25 min, unattended | [Hardware, path A](#path-a-build-by-command)                  |
+| **A. Short (by command)**  | One command recreates the Vivado project from the repository and builds the bitstream. You read the design description but do not draw the block design | ~15 min, unattended | [Hardware, path A](#path-a-build-by-command)                  |
 | **B. Manual (in the GUI)** | You create the block design yourself, block by block, check it, and build the bitstream                                                                 | 2–3 h              | [Hardware, path B](#path-b-build-the-block-design-in-the-gui) |
 
 If this is your first time with the AXI MCDMA, choose **B**: building the block design is the
@@ -276,14 +274,14 @@ The full log is in `Vivado/sim/work/sim.txt` (ignored by git).
 A Vivado project (`.xpr` and its folders) is hundreds of MB, changes in every build and does not
 fit well in git. **Hog** recreates the project from a few text files of the repository:
 
-| File (in `Vivado/`)                        | What it says                                                                                                                        |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `Top/kr260_mcdma8/hog.conf`                | Part `xck26-sfvc784-2LV-c`, board `kr260_som` 1.1, VHDL, incremental synthesis off, `-bin_file` on |
-| `Top/kr260_mcdma8/list/xil_defaultlib.src` | HDL sources: the ramp and the block design wrapper (the *top*)                                                                    |
-| `Top/kr260_mcdma8/list/ips.src`            | The block design `BD/kria_bd/kria_bd.bd`                                                                                          |
-| `Top/kr260_mcdma8/list/constraints.con`    | The `.xdc` files of the base design (fan and LEDs)                                                                                |
+| File (in `Vivado/`)                        | What it says                                                                                                          |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Top/kr260_mcdma8/hog.conf`                | Part `xck26-sfvc784-2LV-c`, board `kr260_som` 1.1, VHDL, incremental synthesis off, `-bin_file` on              |
+| `Top/kr260_mcdma8/list/xil_defaultlib.src` | HDL sources: the ramp and the block design wrapper (the *top*)                                                      |
+| `Top/kr260_mcdma8/list/ips.src`            | The block design `BD/kria_bd/kria_bd.bd`                                                                            |
+| `Top/kr260_mcdma8/list/constraints.con`    | The `.xdc` files of the base design (fan and LEDs)                                                                  |
 | `Top/kr260_mcdma8/post-creation.tcl`       | Runs when the project is created: connection to the KR260 carrier, extensible Vitis platform, automatic compile order |
-| `Top/kr260_mcdma8/post-bitstream.tcl`      | Runs after the bitstream: copies `.bit` and XSA to `Vivado/Products/`                                                           |
+| `Top/kr260_mcdma8/post-bitstream.tcl`      | Runs after the bitstream: copies `.bit` and XSA to `Vivado/Products/`                                             |
 
 The project is created in `Vivado/Projects/kr260_mcdma8/`, which git ignores. Hog also writes the
 **git version** (tag and commit) into the bitstream and checks, before synthesis, that the
@@ -328,7 +326,7 @@ project matches the lists.
    > `DONE` means the bitstream is written; Hog still exports the XSA (about one more minute).
    > If the line stays the same for a long time after synthesis finishes and the Hog window
    > shows no new messages, see [Troubleshooting](#troubleshooting).
-
+   >
 3. Check the products:
 
    ```bash
@@ -382,7 +380,7 @@ path B; open `Vivado/Projects/kr260_mcdma8/kr260_mcdma8.xpr` in the GUI if you w
 
 <!-- SCREENSHOT 03: Tools > Settings > General with the KR260 SOM board, the carrier connection and "Project is an extensible Vitis platform" on. -->
 
-![Project settings](images/03_project_settings.png)
+![1797569044921](image/KR260_MCDMA_Lab/1797569044921.png)![1797569062949](image/KR260_MCDMA_Lab/1797569062949.png)
 
 The project already contains the block design of the repository. Remove it so that you can build
 your own:
@@ -413,7 +411,7 @@ your own:
 
 <!-- SCREENSHOT 04: Create Block Design dialog with Directory = .../Vivado/BD. -->
 
-![Create Block Design](images/04_create_bd.png)
+![1797569257997](image/KR260_MCDMA_Lab/1797569257997.png)
 
 > **IMPORTANT**
 > The directory must be `Vivado/BD`, not `<Local to Project>`. The `.bd` file must end up in
@@ -430,9 +428,10 @@ your own:
    `axi_intc_0`, the LEDs and the fan, on `ps8_0_axi_periph` (HPM0_LPD).
 5. Click **Regenerate Layout**.
 
+![1797569430316](image/KR260_MCDMA_Lab/1797569430316.png)
+
 <!-- SCREENSHOT 05: the Kria base design right after kria_bd.tcl (Regenerate Layout). -->
 
-![Kria base design](images/05_base_design.png)
 
 > **Note**
 > **Shortcut.** Steps 3 to 6 below can also be done by a script. In the Tcl Console run
@@ -485,21 +484,25 @@ At the end of this step you will have these new blocks, not yet connected:
 
 <!-- SCREENSHOT 06: PS-PL Configuration with AXI HP0 FPD enabled and IRQ1 = 1. -->
 
-![PS configuration](images/06_ps_config.png)
+![1797569792455](image/KR260_MCDMA_Lab/1797569792455.png)
 
 2. Double-click `ps8_0_axi_periph` and set **Number of Master Interfaces** to **5**. `M00`
    (to `axi_intc_0`) and `M01` (to the LEDs) are already connected: do not touch them.
-3. Add the **AXI MCDMA**, name it `axi_mcdma_0`, and configure it:| Option                                   | Value         |
-   | ---------------------------------------- | ------------- |
-   | Enable Read Channel (MM2S)               | **Off** |
-   | Write Channel (S2MM): number of channels | **8**   |
-   | Width of Buffer Length Register          | **23**  |
-   | Address Width                            | **64**  |
-   | Everything else                          | Default       |
+
+3. Add the **AXI MCDMA**, name it `axi_mcdma_0`, and configure it:
+
+| Option                                   | Value   |
+| ---------------------------------------- | ------- |
+| Enable Read Channel (MM2S)               | Off     |
+| Write Channel (S2MM): number of channels | 8       |
+| Width of Buffer Length Register          | 23      |
+| Address Width                            | 64      |
+| Everything else                          | Default |
+| ---                                      | ---     |
 
 <!-- SCREENSHOT 07: AXI MCDMA configuration (MM2S off, 8 S2MM channels, 23, 64). -->
 
-![MCDMA configuration](images/07_mcdma_config.png)
+![1797570098674](image/KR260_MCDMA_Lab/1797570098674.png)
 
 4. Add an **AXI Interconnect**, name it `axi_mem_intercon`, and set **Number of Slave
    Interfaces** = **2** and **Number of Master Interfaces** = **1**. It carries the MCDMA writes
@@ -540,8 +543,6 @@ At the end of this step you will have these new blocks, not yet connected:
     **8** and **Number of master interfaces** = **1**. The arbitration is set in step 6.
 
 <!-- SCREENSHOT 08: the canvas with all the new blocks added and not yet connected. -->
-
-![Blocks added](images/08_blocks_added.png)
 
 #### Step 4. Connect the blocks
 
@@ -613,24 +614,27 @@ with `proc_sys_reset_2`.
 
 <!-- SCREENSHOT 09: zoom on the ramps, FIFOs and switch connected (data path). -->
 
-![Data path](images/09_data_path.png)
-
 #### Step 5. Assign the addresses
 
 1. Open the **Address Editor** tab.
-2. Under `zynq_ultra_ps_e_0` → **Data**, set **Master Base Address** and **Range**:| Interface                  | Address                                                                 | Range |
-   | -------------------------- | ----------------------------------------------------------------------- | ----- |
-   | `axi_intc_0/S_AXI`       | `0x8000_0000` (leave it)                                              | 64K   |
-   | `axi_mcdma_0/S_AXI_LITE` | `0x8001_0000`                                                         | 64K   |
-   | `ovf_gpio/S_AXI`         | `0x8002_0000`                                                         | 64K   |
-   | `ramp_gpio/S_AXI`        | `0x8003_0000`                                                         | 64K   |
-   | `uf_leds/S_AXI`          | `0x8004_0000` (the base design puts it at `0x800A_0000`: change it) | 64K   |
-3. Click **Assign All**. It assigns the MCDMA address spaces (`Data_SG`, `Data_S2MM`) to the DDR
-   through HP0 (`HP0_DDR_LOW` and `HP0_DDR_HIGH`). Nothing must stay **Unassigned**.
+
+2. Under `zynq_ultra_ps_e_0` → **Data**, set **Master Base Address** and **Range**:
+
+| Interface              | Address                                                         | Range |
+| ---------------------- | --------------------------------------------------------------- | ----- |
+| axi_intc_0/S_AXI       | 0x8000_0000 (leave it)                                          | 64K   |
+| axi_mcdma_0/S_AXI_LITE | 0x8001_0000                                                     | 64K   |
+| ovf_gpio/S_AXI         | 0x8002_0000                                                     | 64K   |
+| ramp_gpio/S_AXI        | 0x8003_0000                                                     | 64K   |
+| uf_leds/S_AXI          | 0x8004_0000 (the base design puts it at 0x800A_0000: change it) | 64K   |
+| ---                    | ---                                                             | ---   |
+
+Click **Assign All**. It assigns the MCDMA address spaces (`Data_SG`, `Data_S2MM`) to the DDR
+through HP0 (`HP0_DDR_LOW` and `HP0_DDR_HIGH`). Nothing must stay **Unassigned**.
 
 <!-- SCREENSHOT 10: Address Editor with the five peripherals and the MCDMA spaces assigned. -->
 
-![Address Editor](images/10_address_editor.png)
+![1797571621405](image/KR260_MCDMA_Lab/1797571621405.png)
 
 > **IMPORTANT**
 > The addresses of the MCDMA and of the two GPIOs are also written in the overlay
@@ -641,17 +645,22 @@ with `proc_sys_reset_2`.
 The switch is configured last, because the GUI only offers *arbitrate on `TLAST`* once it knows
 its input carries `TLAST`.
 
-1. Click **Validate Design** (**F6**) once.
-2. Double-click `axis_switch_0` and set **Arbitrate on TLAST** = **Yes**. Click **OK**.
-3. Double-click `axis_switch_0` again and set:| Option                                             | Value   |
-   | -------------------------------------------------- | ------- |
-   | **Arbitrate on maximum number of transfers** | 0 (off) |
-   | **M00 Base TDEST**                           | `0x0` |
-   | **M00 High TDEST**                           | `0x7` |
+Click **Validate Design** (**F6**) once.
+
+Double-click `axis_switch_0` and set **Arbitrate on TLAST** = **Yes**. Click **OK**.
+
+Double-click `axis_switch_0` again and set:  
+
+| Option                                   | Value   |
+| ---------------------------------------- | ------- |
+| Arbitrate on maximum number of transfers | 0 (off) |
+| M00 Base TDEST                           | 0x0     |
+| M00 High TDEST                           | 0x7     |
+| ---                                      | ---     |
+
+![1797571814743](image/KR260_MCDMA_Lab/1797571814743.png)
 
 <!-- SCREENSHOT 11: AXI4-Stream Switch configuration (arbitrate on TLAST, High TDEST 0x7). -->
-
-![Switch configuration](images/11_switch_config.png)
 
 > **IMPORTANT**
 > With the default settings the switch re-arbitrates on every word (half the throughput) and
@@ -672,6 +681,7 @@ its input carries `TLAST`.
    > applies **Arbitrate on TLAST** before that propagation, ignores it, and the build fails
    > with `ARB_ON_MAX_XFERS ... out of the range`. Setting `HAS_TLAST` by hand stores it in the
    > `.bd`.
+   >
 
 #### Step 7. Check the whole design
 
@@ -741,8 +751,6 @@ Every clock must come from `/clk_wiz_0/clk_out1` and every reset from
 
 <!-- SCREENSHOT 12: Sources view with kria_bd_wrapper as top (bold) and Validate Design without errors. -->
 
-![Wrapper and validation](images/12_wrapper_validate.png)
-
 #### Step 9. Commit and generate the bitstream
 
 The Hog lists already point to `BD/kria_bd/kria_bd.bd` and to the wrapper, so they do not
@@ -761,7 +769,7 @@ change.
    > You do not need **Recreate Hog list files** either: the lists already point to the block
    > design and the wrapper. If you use it, make sure `kria_bd_wrapper` is in the project and is
    > the top (in bold) first; otherwise the list loses the wrapper and the ramp becomes the top.
-
+   >
 2. In Git Bash, check what changed:
 
    ```bash
@@ -795,7 +803,7 @@ change.
 
 <!-- SCREENSHOT 13: Report Timing Summary with WNS positive and 0 failing endpoints. -->
 
-![Timing summary](images/13_timing.png)
+![1797572719993](image/KR260_MCDMA_Lab/1797572719993.png)
 
 > **Note**
 > If the version in `xsa_version.txt` ends in `-dirty`, you built with uncommitted changes. If
@@ -803,6 +811,8 @@ change.
 
 Reference build: WNS +1.0 ns, about 9000 LUT (8 %), 12 600 FF (5 %), 8 URAM (the eight FIFOs),
 0 DSP.
+
+![1797572785941](image/KR260_MCDMA_Lab/1797572785941.png)
 
 ---
 
@@ -878,7 +888,6 @@ What to look for:
 
 <!-- SCREENSHOT 14: terminal with the output of the board image check. -->
 
-![Board check](images/14_board_check.png)
 
 ### Step 12. Name the bitstream for the FPGA Manager
 
@@ -976,7 +985,6 @@ their labels:
 
 <!-- SCREENSHOT 15: terminal with xmutil loadapp, uio_bind.sh and /proc/interrupts. -->
 
-![Design loaded](images/15_loadapp_uio.png)
 
 6. Compile the programs:
 
@@ -1075,7 +1083,6 @@ Each `s2mm_chN` line of `/proc/interrupts` must go up by exactly **250** (2000 p
 
 <!-- SCREENSHOT 16: terminal with stream8 PASS and /proc/interrupts before and after. -->
 
-![stream8 test 1](images/16_stream8_pass.png)
 
 #### Test 2: interrupt coalescing and CPU load
 
@@ -1142,20 +1149,20 @@ The check takes about one second (8 million uncached reads).
 
 ### Troubleshooting
 
-| Symptom                                                  | Probable cause                                    | What to do                                                   |
-| -------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------ |
-| `no UIO device named mcdma`                            | Overlay not applied, or nodes without driver      | Step 14.4 (`dmesg`), step 14.5 (`uio_bind.sh`)           |
-| `xrtDeviceOpen(0) failed`                              | No `/dev/dri/renderD128`: `zocl` not loaded   | `sudo modprobe zocl`, `dmesg`                            |
-| `xrtBOAlloc(...) failed`                               | Not enough CMA                                    | `grep -i cma /proc/meminfo`                                |
-| `MCDMA reset did not finish`                           | PL not programmed or without clock                | `fpga0/state`; `clocking0` in `/proc/device-tree/axi/` |
-| `Reference to non-existent node or label` in `dmesg` | A label does not exist in this image              | Step 11: find the real name in `__symbols__`               |
-| `Region already has overlay applied`                   | Another app, or a failed attempt, is still loaded | `sudo xmutil unloadapp`; if it persists, reboot            |
-| Only channel 1 receives data                             | Switch with `TDEST` 0..0                        | Hardware step 7 (Tcl check)                                  |
-| Half the expected bandwidth                              | Switch arbitrating on every word                  | Hardware step 6                                              |
-| `write_hw_platform failed in separate Vivado instance: child killed: segmentation violation` | The second Vivado that exports the XSA crashed at start-up (seen once, not repeatable) | Run the `WORKFLOW` again; delete the `hs_err_pid*.dmp` it leaves in `Vivado/` |
-| Hog stops after `synth_1 progress: 100%` with no new messages for many minutes | A `git` command run by Hog to compute the version did not return (seen once, not repeatable) | Stop it with **Ctrl+C**, close other programs using the repository (editors with git), run the `WORKFLOW` again |
-| `The board_part definition was not found` when creating the project | **Recreate hog.conf** was used | `git checkout -- Vivado/Top/kr260_mcdma8/hog.conf` |
-| `ARB_ON_MAX_XFERS ... out of the range` when creating the project | Switch saved without `HAS_TLAST` | Hardware step 6.4, save, commit |
+| Symptom                                                                                        | Probable cause                                                                                 | What to do                                                                                                              |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `no UIO device named mcdma`                                                                  | Overlay not applied, or nodes without driver                                                   | Step 14.4 (`dmesg`), step 14.5 (`uio_bind.sh`)                                                                      |
+| `xrtDeviceOpen(0) failed`                                                                    | No `/dev/dri/renderD128`: `zocl` not loaded                                                | `sudo modprobe zocl`, `dmesg`                                                                                       |
+| `xrtBOAlloc(...) failed`                                                                     | Not enough CMA                                                                                 | `grep -i cma /proc/meminfo`                                                                                           |
+| `MCDMA reset did not finish`                                                                 | PL not programmed or without clock                                                             | `fpga0/state`; `clocking0` in `/proc/device-tree/axi/`                                                            |
+| `Reference to non-existent node or label` in `dmesg`                                       | A label does not exist in this image                                                           | Step 11: find the real name in `__symbols__`                                                                          |
+| `Region already has overlay applied`                                                         | Another app, or a failed attempt, is still loaded                                              | `sudo xmutil unloadapp`; if it persists, reboot                                                                       |
+| Only channel 1 receives data                                                                   | Switch with `TDEST` 0..0                                                                     | Hardware step 7 (Tcl check)                                                                                             |
+| Half the expected bandwidth                                                                    | Switch arbitrating on every word                                                               | Hardware step 6                                                                                                         |
+| `write_hw_platform failed in separate Vivado instance: child killed: segmentation violation` | The second Vivado that exports the XSA crashed at start-up (seen once, not repeatable)         | Run the `WORKFLOW` again; delete the `hs_err_pid*.dmp` it leaves in `Vivado/`                                     |
+| Hog stops after `synth_1 progress: 100%` with no new messages for many minutes               | A `git` command run by Hog to compute the version did not return (seen once, not repeatable) | Stop it with **Ctrl+C**, close other programs using the repository (editors with git), run the `WORKFLOW` again |
+| `The board_part definition was not found` when creating the project                          | **Recreate hog.conf** was used                                                           | `git checkout -- Vivado/Top/kr260_mcdma8/hog.conf`                                                                    |
+| `ARB_ON_MAX_XFERS ... out of the range` when creating the project                            | Switch saved without `HAS_TLAST`                                                             | Hardware step 6.4, save, commit                                                                                         |
 
 ---
 

@@ -83,7 +83,12 @@ placa. El tutorial **no** menciona ese repo, sus iteraciones ni las placas PYNQ.
   2000/2000 por canal, 250 IRQs/canal, 0 descartados, 200 MB/s, CPU 15,9 %.
 - [ ] Script que arme el paquete para `xmutil` (`.bit` renombrado, `.dtsi`, `shell.json`).
 - [ ] Tutorial en `docs/` con el formato del ICTP: borrador en inglés en `docs/KR260_MCDMA_Lab.md`
-  (camino A por comando / B en la GUI), en commit con las figuras 01 y 02. Faltan las otras 14 capturas (`docs/images/`, marcadas con
-  `<!-- SCREENSHOT NN -->`) y contrastarlo con el Lab 2 del ICTP (GitLab dio 429 al leerlo).
+  (camino A por comando / B en la GUI). Faltan las capturas 08, 09, 12, 14, 15 y 16 (marcadas con
+  `<!-- SCREENSHOT NN -->`; las figuras nuevas del usuario están en `docs/image/KR260_MCDMA_Lab/`) y
+  contrastarlo con el Lab 2 del ICTP (GitLab dio 429 al leerlo).
+- [x] Historia en Hackster.io publicada por el usuario (2026-12-19), con su estilo (primera persona,
+  enlaces a sus tutoriales UART/IIC de la KR260, pasos con respuesta esperada). Fuente:
+  `docs/hackster_story.md`; el editor de Hackster no es Markdown: se pega desde el HTML de `pandoc`
+  (`docs/hackster_story.html`, sin versionar). Sin contexto DUNE (no confirmado). URL pendiente.
 
 Actualiza esta sección al cerrar cada etapa.
